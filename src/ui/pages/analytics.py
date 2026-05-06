@@ -15,11 +15,44 @@ import requests
 ROOT = Path(__file__).resolve().parent.parent.parent.parent
 sys.path.insert(0, str(ROOT))
 
+LOGO_FIUBA = ROOT / "assets" / "logo_fiuba.png"
+
 st.set_page_config(
-    page_title="Analytics - Chatbot LSE-FIUBA",
+    page_title="Analytics - LSE-FIUBA",
     page_icon="📊",
     layout="wide",
 )
+
+# CSS institucional
+st.markdown("""
+<style>
+    .analytics-header {
+        background: linear-gradient(135deg, #00A0DC 0%, #003366 100%);
+        padding: 1.5rem 2rem;
+        border-radius: 12px;
+        margin-bottom: 1.5rem;
+        color: white;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    .analytics-header h1 {
+        color: white;
+        font-size: 1.7rem;
+        margin: 0 0 0.3rem 0;
+    }
+    .analytics-header p {
+        color: #e0f0fa;
+        font-size: 0.9rem;
+        margin: 0;
+    }
+</style>
+""", unsafe_allow_html=True)
+
+# Sidebar con logo
+with st.sidebar:
+    if LOGO_FIUBA.exists():
+        st.image(str(LOGO_FIUBA), use_container_width=True)
+    st.markdown("**Analytics Dashboard**")
+    st.caption("Chatbot LSE-FIUBA")
 
 API_URL = st.session_state.get("api_url", "http://localhost:8000")
 
@@ -43,9 +76,16 @@ def fetch_feedback_stats() -> dict:
         return None
 
 
-# ── Header ────────────────────────────────────────────────────
-st.title("📊 Dashboard de Analytics")
-st.caption("Métricas de rendimiento del Chatbot Administrativo LSE-FIUBA")
+# ── Header institucional ─────────────────────────────────────
+st.markdown(
+    """
+<div class="analytics-header">
+    <h1>📊 Dashboard de Analytics</h1>
+    <p>Métricas de rendimiento del Asistente LSE-FIUBA · Memorias de Tesis y Posgrados</p>
+</div>
+""",
+    unsafe_allow_html=True,
+)
 
 tab_eval, tab_ragas, tab_feedback, tab_system = st.tabs([
     "📈 Evaluación Comparativa",

@@ -1,15 +1,17 @@
 """
 Script principal para ejecutar el pipeline de procesamiento de documentos.
-Extrae, limpia, chunkea e indexa todos los PDFs del directorio de datos.
+Descarga (opcional), extrae, limpia, chunkea e indexa todos los PDFs.
 
 Autor: Juan Ruiz Otondo - CEIA FIUBA
 Carrera de Especialización en Inteligencia Artificial
 Laboratorio de Sistemas Embebidos - FIUBA - UBA
 
 Uso:
-    python run_pipeline.py                      # Procesar todos los documentos
+    python run_pipeline.py                      # Procesar todos los PDFs en data/raw/
+    python run_pipeline.py --download           # Descargar PDFs primero desde fiuba-conecta
     python run_pipeline.py --force              # Forzar reprocesamiento
-    python run_pipeline.py --doc CEIA.pdf       # Procesar un documento
+    python run_pipeline.py --doc archivo.pdf    # Procesar un documento específico
+    python run_pipeline.py --skip-graph         # Omitir construcción del grafo
 """
 
 import sys
@@ -63,6 +65,14 @@ def parse_args():
         "--pdf-dir", type=str, default=None,
         help="Directorio con los PDFs (default: data/raw)",
     )
+    parser.add_argument(
+        "--download", action="store_true",
+        help="Descargar PDFs desde fiuba-conecta antes de procesar",
+    )
+    parser.add_argument(
+        "--max-downloads", type=int, default=None,
+        help="Máximo de PDFs a descargar (solo con --download)",
+    )
     return parser.parse_args()
 
 
@@ -84,9 +94,22 @@ def main():
     for d in [raw_dir, processed_dir, index_dir, graph_dir]:
         d.mkdir(parents=True, exist_ok=True)
 
-    # ── 2. Copiar PDFs al directorio raw si no existen ───────────
-    # Buscar PDFs en el directorio padre (donde están los originales)
-    source_pdf_dir = ROOT.parent  # Directorio DOCUMENTOS CHATBOT
+    # ── 2a. Descargar PDFs desde fiuba-conecta (opcional) ──────
+    if args.download:
+        logger.info("\n--- Etapa 0: Descarga de PDFs desde FIUBA-Conecta ---")
+        download_script = ROOT / "scripts" / "download_pdfs.py"
+        download_cmd = [sys.executable, str(download_script),
+                        "--output-dir", str(raw_dir)]
+        if args.max_downloads:
+            download_cmd.extend(["--max", str(args.max_downloads)])
+        import subprocess
+        result = subprocess.run(download_cmd, cwd=str(ROOT))
+        if result.returncode != 0:
+            logger.error("Error en la descarga de PDFs")
+            sys.exit(1)
+
+    # ── 2b. Copiar PDFs adyacentes (admin) si existen ───────────
+    source_pdf_dir = ROOT.parent  # Directorio padre
     pdf_files = list(source_pdf_dir.glob("*.pdf"))
 
     if pdf_files and not list(raw_dir.glob("*.pdf")):

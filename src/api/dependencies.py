@@ -1,12 +1,13 @@
 """
 Dependency injection para FastAPI. Inicializa todos los componentes del sistema.
+Inicialización tolerante a fallos con logging detallado.
 
 Autor: Juan Ruiz Otondo - CEIA FIUBA
 """
 
 import logging
+import time
 from pathlib import Path
-from functools import lru_cache
 
 from config.settings import Settings
 from src.rag.embeddings import EmbeddingModel
@@ -52,45 +53,67 @@ class AppDependencies:
         self._initialized = False
 
     def initialize(self) -> None:
-        """Inicializa todos los componentes."""
+        """Inicializa todos los componentes con manejo de errores por etapa."""
         if self._initialized:
             return
 
-        logger.info("Inicializando componentes del sistema...")
+        start_total = time.time()
+        logger.info("=" * 60)
+        logger.info("INICIALIZANDO COMPONENTES DEL SISTEMA")
+        logger.info("=" * 60)
 
-        # LLM
-        self.llm_provider = LLMProvider(
-            backend=self.settings.LLM_BACKEND,
-            model_name=self.settings.LLM_MODEL,
-            base_url=self.settings.OLLAMA_BASE_URL,
-            api_key=self.settings.OPENAI_API_KEY,
-            temperature=self.settings.LLM_TEMPERATURE,
-            max_tokens=self.settings.LLM_MAX_TOKENS,
-        )
+        # 1. LLM
+        t = time.time()
+        logger.info(f"[1/10] Inicializando LLM: {self.settings.LLM_BACKEND} / {self.settings.LLM_MODEL}")
+        try:
+            self.llm_provider = LLMProvider(
+                backend=self.settings.LLM_BACKEND,
+                model_name=self.settings.LLM_MODEL,
+                base_url=self.settings.OLLAMA_BASE_URL,
+                api_key=self.settings.OPENAI_API_KEY,
+                temperature=self.settings.LLM_TEMPERATURE,
+                max_tokens=self.settings.LLM_MAX_TOKENS,
+            )
+            logger.info(f"    LLM OK ({time.time() - t:.1f}s)")
+        except Exception as e:
+            logger.error(f"    LLM FALLÓ: {e}")
 
-        # Embeddings
+        # 2. Embeddings (lazy load - no carga el modelo todavía)
+        t = time.time()
+        logger.info("[2/10] Inicializando embedding model (lazy load)...")
         self.embedding_model = EmbeddingModel(
             model_name=self.settings.EMBEDDING_MODEL,
             device=self.settings.EMBEDDING_DEVICE,
         )
+        logger.info(f"    Embedding model configurado ({time.time() - t:.1f}s)")
 
-        # Vector Store
-        self.vector_store = FAISSVectorStore(
-            embedding_dim=384,
-            index_path=self.settings.INDEX_DIR,
-        )
+        # 3. Vector Store
+        t = time.time()
+        logger.info("[3/10] Inicializando FAISS vector store...")
+        try:
+            self.vector_store = FAISSVectorStore(
+                embedding_dim=384,
+                index_path=self.settings.INDEX_DIR,
+            )
+            index_file = self.settings.INDEX_DIR / "faiss_index.bin"
+            if index_file.exists():
+                self.vector_store.load(self.settings.INDEX_DIR)
+                logger.info(f"    FAISS cargado: {self.vector_store.index.ntotal} vectores ({time.time() - t:.1f}s)")
+            else:
+                logger.warning(f"    FAISS: No hay índice en {index_file}. Ejecutar run_pipeline.py primero.")
+        except Exception as e:
+            logger.error(f"    FAISS FALLÓ: {e}")
 
-        # Intentar cargar índice existente
-        if (self.settings.INDEX_DIR / "faiss_index.bin").exists():
-            self.vector_store.load(self.settings.INDEX_DIR)
-
-        # RAG Retriever
+        # 4. RAG Retriever (sin cross-encoder para ahorrar RAM)
+        t = time.time()
+        logger.info("[4/10] Inicializando RAG retriever...")
         reranker = None
         if self.settings.USE_RERANKER:
             try:
                 reranker = CrossEncoderReranker()
+                logger.info(f"    Cross-encoder reranker cargado")
             except Exception as e:
-                logger.warning(f"No se pudo cargar cross-encoder reranker: {e}")
+                logger.warning(f"    Cross-encoder no disponible (no crítico): {e}")
 
         self.rag_retriever = RAGRetriever(
             embedding_model=self.embedding_model,
@@ -98,25 +121,36 @@ class AppDependencies:
             reranker=reranker,
         )
 
-        # RAG Chain
         self.rag_chain = RAGChain(
             retriever=self.rag_retriever,
             llm_provider=self.llm_provider,
             top_k=self.settings.RAG_TOP_K,
         )
+        logger.info(f"    RAG retriever OK ({time.time() - t:.1f}s)")
 
-        # Graph
-        self.graph_builder = KnowledgeGraphBuilder()
-        if (self.settings.GRAPH_DIR / "knowledge_graph.pkl").exists():
-            self.graph_builder.load(self.settings.GRAPH_DIR)
+        # 5. Graph
+        t = time.time()
+        logger.info("[5/10] Inicializando grafo de conocimiento...")
+        try:
+            self.graph_builder = KnowledgeGraphBuilder()
+            graph_file = self.settings.GRAPH_DIR / "knowledge_graph.pkl"
+            if graph_file.exists():
+                self.graph_builder.load(self.settings.GRAPH_DIR)
+                logger.info(f"    Grafo cargado: {self.graph_builder.graph.number_of_nodes()} nodos ({time.time() - t:.1f}s)")
+            else:
+                logger.warning(f"    Grafo: No hay archivo en {graph_file}. Ejecutar run_pipeline.py primero.")
 
-        entity_extractor = AcademicEntityExtractor()
-        self.graph_retriever = GraphRetriever(
-            graph_builder=self.graph_builder,
-            entity_extractor=entity_extractor,
-        )
+            entity_extractor = AcademicEntityExtractor()
+            self.graph_retriever = GraphRetriever(
+                graph_builder=self.graph_builder,
+                entity_extractor=entity_extractor,
+            )
+        except Exception as e:
+            logger.error(f"    Grafo FALLÓ: {e}")
 
-        # Hybrid
+        # 6. Hybrid Retriever
+        t = time.time()
+        logger.info("[6/10] Inicializando retriever híbrido...")
         self.hybrid_retriever = HybridRetriever(
             rag_retriever=self.rag_retriever,
             graph_retriever=self.graph_retriever,
@@ -130,22 +164,27 @@ class AppDependencies:
             abstention_threshold=self.settings.ABSTENTION_THRESHOLD,
         )
 
-        # Answer Synthesizer
         self.answer_synthesizer = AnswerSynthesizer(
             llm_provider=self.llm_provider,
             anti_hallucination=anti_hallucination,
             citation_manager=CitationManager(),
         )
+        logger.info(f"    Hybrid + anti-hallucination OK ({time.time() - t:.1f}s)")
 
-        # Query Expander
+        # 7. Query Expander
+        t = time.time()
+        logger.info("[7/10] Inicializando query expansion...")
         if self.settings.USE_QUERY_EXPANSION:
             self.query_expander = QueryExpander(
                 llm_provider=self.llm_provider,
                 embedding_model=self.embedding_model,
                 max_expansions=self.settings.MAX_QUERY_EXPANSIONS,
             )
+        logger.info(f"    Query expansion OK ({time.time() - t:.1f}s)")
 
-        # HyDE Retriever
+        # 8. HyDE
+        t = time.time()
+        logger.info("[8/10] Inicializando HyDE retriever...")
         if self.settings.USE_HYDE:
             self.hyde_retriever = HyDERetriever(
                 llm_provider=self.llm_provider,
@@ -154,27 +193,36 @@ class AppDependencies:
                 reranker=reranker,
                 alpha=self.settings.HYDE_ALPHA,
             )
+        logger.info(f"    HyDE OK ({time.time() - t:.1f}s)")
 
-        # Conversation Memory
+        # 9. Conversation Memory + Feedback
+        t = time.time()
+        logger.info("[9/10] Inicializando memoria y feedback...")
         self.conversation_memory = ConversationMemory(
             llm_provider=self.llm_provider,
             window_size=self.settings.CONVERSATION_WINDOW_SIZE,
             max_summary_length=self.settings.MAX_SUMMARY_LENGTH,
         )
 
-        # Feedback Collector
         self.feedback_collector = FeedbackCollector(
             storage_path=Path(self.settings.FEEDBACK_STORAGE_PATH),
         )
+        logger.info(f"    Memoria + feedback OK ({time.time() - t:.1f}s)")
 
-        # Pipeline
+        # 10. Pipeline
+        t = time.time()
+        logger.info("[10/10] Inicializando pipeline...")
         self.pipeline = PipelineOrchestrator(
             raw_dir=self.settings.RAW_DATA_DIR,
             processed_dir=self.settings.PROCESSED_DATA_DIR,
         )
+        logger.info(f"    Pipeline OK ({time.time() - t:.1f}s)")
 
         self._initialized = True
-        logger.info("Sistema inicializado correctamente")
+        total = time.time() - start_total
+        logger.info("=" * 60)
+        logger.info(f"SISTEMA INICIALIZADO en {total:.1f}s")
+        logger.info("=" * 60)
 
 
 # Singleton

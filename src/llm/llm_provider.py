@@ -124,9 +124,23 @@ class LLMProvider:
             return f"[Error al generar respuesta con OpenAI: {e}]"
 
     def is_available(self) -> bool:
-        """Verifica si el LLM está disponible."""
-        try:
-            response = self.generate("Respondé con 'ok'.")
-            return "error" not in response.lower()
-        except Exception:
+        """Verifica si el LLM está disponible (sin gastar tokens innecesarios).
+
+        Para Ollama: pinguea el endpoint /api/tags.
+        Para OpenAI: verifica que el cliente esté inicializado y haya API key.
+        """
+        if self._client is None:
             return False
+
+        if self.backend == LLMBackend.OPENAI:
+            return bool(self.api_key) and self._client is not None
+
+        if self.backend == LLMBackend.OLLAMA:
+            try:
+                import requests
+                r = requests.get(f"{self.base_url}/api/tags", timeout=3)
+                return r.status_code == 200
+            except Exception:
+                return False
+
+        return False

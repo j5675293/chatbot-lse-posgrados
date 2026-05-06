@@ -1,0 +1,615 @@
+{
+  "summary": {
+    "total_questions": 18,
+    "rag": {
+      "avg_keyword_hit": 0.139,
+      "avg_confidence": 0.179,
+      "avg_time_ms": 12218.7,
+      "source_accuracy": 0.222,
+      "wins": 14
+    },
+    "graph": {
+      "avg_keyword_hit": 0.111,
+      "avg_confidence": 0.0,
+      "avg_time_ms": 619.5,
+      "source_accuracy": 0.0,
+      "wins": 2
+    },
+    "hybrid": {
+      "avg_keyword_hit": 0.324,
+      "avg_confidence": 0.167,
+      "avg_time_ms": 10156.9,
+      "source_accuracy": 0.222,
+      "wins": 2
+    },
+    "abstention": {
+      "total": 3,
+      "correct": 3,
+      "accuracy": 1.0
+    }
+  },
+  "ragas": {
+    "rag": {
+      "avg_faithfulness": 0.0,
+      "avg_answer_relevance": 0.367,
+      "avg_context_precision": 0.122,
+      "avg_context_recall": 0.227,
+      "avg_overall": 0.168
+    },
+    "graph": {
+      "avg_faithfulness": 0.111,
+      "avg_answer_relevance": 0.35,
+      "avg_context_precision": 0.056,
+      "avg_context_recall": 0.25,
+      "avg_overall": 0.185
+    },
+    "hybrid": {
+      "avg_faithfulness": 0.127,
+      "avg_answer_relevance": 0.417,
+      "avg_context_precision": 0.114,
+      "avg_context_recall": 0.366,
+      "avg_overall": 0.244
+    }
+  },
+  "by_category": {
+    "tesis_topic": {
+      "count": 5,
+      "rag_avg_keyword_hit": 0.0,
+      "graph_avg_keyword_hit": 0.0,
+      "hybrid_avg_keyword_hit": 0.26666666666666666
+    },
+    "navigational": {
+      "count": 1,
+      "rag_avg_keyword_hit": 1.0,
+      "graph_avg_keyword_hit": 0.0,
+      "hybrid_avg_keyword_hit": 1.0
+    },
+    "tesis_content": {
+      "count": 2,
+      "rag_avg_keyword_hit": 0.0,
+      "graph_avg_keyword_hit": 0.0,
+      "hybrid_avg_keyword_hit": 0.0
+    },
+    "tesis_year": {
+      "count": 2,
+      "rag_avg_keyword_hit": 0.0,
+      "graph_avg_keyword_hit": 0.0,
+      "hybrid_avg_keyword_hit": 0.0
+    },
+    "out_of_domain": {
+      "count": 3,
+      "rag_avg_keyword_hit": 0.0,
+      "graph_avg_keyword_hit": 0.0,
+      "hybrid_avg_keyword_hit": 0.0
+    },
+    "factual": {
+      "count": 5,
+      "rag_avg_keyword_hit": 0.3,
+      "graph_avg_keyword_hit": 0.4,
+      "hybrid_avg_keyword_hit": 0.7
+    }
+  },
+  "by_difficulty": {
+    "easy": {
+      "count": 10,
+      "rag_avg_keyword_hit": 0.2,
+      "hybrid_avg_keyword_hit": 0.4
+    },
+    "medium": {
+      "count": 5,
+      "rag_avg_keyword_hit": 0.1,
+      "hybrid_avg_keyword_hit": 0.2333333333333333
+    },
+    "hard": {
+      "count": 3,
+      "rag_avg_keyword_hit": 0.0,
+      "hybrid_avg_keyword_hit": 0.2222222222222222
+    }
+  },
+  "details": [
+    {
+      "id": "REG-001",
+      "question": "¿Cuál es el porcentaje mínimo de asistencia requerido?",
+      "category": "factual",
+      "difficulty": "easy",
+      "best_method": "rag",
+      "rag": {
+        "answer": "No tengo información suficiente para responder esta pregunta.",
+        "confidence": 0.09,
+        "keyword_hit_rate": 0.0,
+        "source_match": true,
+        "time_ms": 48289.5
+      },
+      "graph": {
+        "answer": "No tengo información suficiente para responder esta pregunta.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 1564.5
+      },
+      "hybrid": {
+        "answer": "No tengo información suficiente para responder esta pregunta.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": true,
+        "time_ms": 10153.6
+      }
+    },
+    {
+      "id": "REG-002",
+      "question": "¿Cuál es la nota mínima para aprobar una materia?",
+      "category": "factual",
+      "difficulty": "easy",
+      "best_method": "rag",
+      "rag": {
+        "answer": "La nota mínima para aprobar una materia es cuatro (4) [Fuente: RAG-2: Reglamento de Cursada y Asistencia de los posgrados del LSE - 2025B3].",
+        "confidence": 1.0,
+        "keyword_hit_rate": 1.0,
+        "source_match": true,
+        "time_ms": 8309.7
+      },
+      "graph": {
+        "answer": "No tengo suficiente información para responder con certeza. Te recomiendo contactar a gestion.academica.lse@fi.uba.ar para obtener información precisa.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 20.1
+      },
+      "hybrid": {
+        "answer": "La nota mínima para aprobar una materia es de cuatro (4). Según el Art. 3° del Reglamento de Cursada y Asistencia de los posgrados del LSE, al inicio de cada asignatura, el docente deberá informar el método de evaluación y los criterios de aprobación correspondientes. Además, los resultados de aprob",
+        "confidence": 1.0,
+        "keyword_hit_rate": 1.0,
+        "source_match": true,
+        "time_ms": 7938.7
+      }
+    },
+    {
+      "id": "REG-003",
+      "question": "¿Cuál es el plazo máximo para completar la especialización?",
+      "category": "factual",
+      "difficulty": "medium",
+      "best_method": "rag",
+      "rag": {
+        "answer": "El plazo máximo para completar la especialización es de dos (2) años corridos, lo que equivale a diez bimestres desde la inscripción [Fuente: RAG-2].",
+        "confidence": 1.0,
+        "keyword_hit_rate": 0.5,
+        "source_match": true,
+        "time_ms": 6802.0
+      },
+      "graph": {
+        "answer": "No tengo suficiente información para responder con certeza. Te recomiendo contactar a gestion.academica.lse@fi.uba.ar para obtener información precisa.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 20.7
+      },
+      "hybrid": {
+        "answer": "El plazo máximo para completar una especialización en el LSE-FIUBA es de dos (2) años corridos, lo que equivale a diez bimestres desde la inscripción. Este plazo no se extiende por pausas o interrupciones en el cursado. Además, es importante tener en cuenta que el estudiante perderá la condición de ",
+        "confidence": 1.0,
+        "keyword_hit_rate": 0.5,
+        "source_match": true,
+        "time_ms": 9334.3
+      }
+    },
+    {
+      "id": "PROG-001",
+      "question": "¿Qué título otorga la CEIA?",
+      "category": "factual",
+      "difficulty": "easy",
+      "best_method": "graph",
+      "rag": {
+        "answer": "No tengo información suficiente para responder esta pregunta.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 10925.0
+      },
+      "graph": {
+        "answer": "La Carrera de Especialización en Inteligencia Artificial (CEIA) otorga el título de Especialista en Inteligencia Artificial. [Fuente: Graph-1]",
+        "confidence": 0.0,
+        "keyword_hit_rate": 1.0,
+        "source_match": false,
+        "time_ms": 1733.8
+      },
+      "hybrid": {
+        "answer": "La Carrera de Especialización en Inteligencia Artificial (CEIA) otorga el título de Especialista en Inteligencia Artificial. Esta especialización tiene un plazo de 10 bimestres para su finalización, y es un requisito fundamental haber egresado de la CEIA para poder inscribirse en la Maestría en Inte",
+        "confidence": 0.0,
+        "keyword_hit_rate": 1.0,
+        "source_match": false,
+        "time_ms": 11445.6
+      }
+    },
+    {
+      "id": "PROG-002",
+      "question": "¿Qué título otorga la CESE?",
+      "category": "factual",
+      "difficulty": "easy",
+      "best_method": "graph",
+      "rag": {
+        "answer": "No tengo información suficiente para responder esta pregunta.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 20921.0
+      },
+      "graph": {
+        "answer": "La Carrera de Especialización en Sistemas Embebidos (CESE) otorga el título de Especialista en Sistemas Embebidos. [Fuente: información del grafo de conocimiento].",
+        "confidence": 0.0,
+        "keyword_hit_rate": 1.0,
+        "source_match": false,
+        "time_ms": 1564.1
+      },
+      "hybrid": {
+        "answer": "La Carrera de Especialización en Sistemas Embebidos (CESE) otorga el título de Especialista en Sistemas Embebidos. Esta especialización tiene un plazo de 10 bimestres para su finalización y está relacionada con otras materias y programas del Laboratorio de Sistemas Embebidos (LSE) de la Facultad de ",
+        "confidence": 0.0,
+        "keyword_hit_rate": 1.0,
+        "source_match": false,
+        "time_ms": 24235.9
+      }
+    },
+    {
+      "id": "TESIS-001",
+      "question": "¿Qué memorias de tesis se hicieron sobre Internet de las Cosas?",
+      "category": "tesis_topic",
+      "difficulty": "medium",
+      "best_method": "rag",
+      "rag": {
+        "answer": "No tengo información suficiente para responder esta pregunta.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 8183.1
+      },
+      "graph": {
+        "answer": "No tengo información suficiente para responder esta pregunta.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 1440.5
+      },
+      "hybrid": {
+        "answer": "No tengo información suficiente para responder esta pregunta.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 8565.8
+      }
+    },
+    {
+      "id": "TESIS-002",
+      "question": "¿Qué tesis abordan temas de Machine Learning?",
+      "category": "tesis_topic",
+      "difficulty": "medium",
+      "best_method": "rag",
+      "rag": {
+        "answer": "No tengo información suficiente para responder esta pregunta.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 8401.2
+      },
+      "graph": {
+        "answer": "No tengo suficiente información para responder con certeza. Te recomiendo contactar a direccion.posgrado.lse@fi.uba.ar para obtener información precisa.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 10.1
+      },
+      "hybrid": {
+        "answer": "No tengo información suficiente para responder esta pregunta.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 8083.8
+      }
+    },
+    {
+      "id": "TESIS-003",
+      "question": "¿Qué memorias hay sobre sistemas embebidos para agricultura?",
+      "category": "tesis_topic",
+      "difficulty": "hard",
+      "best_method": "hybrid",
+      "rag": {
+        "answer": "No tengo información suficiente para responder esta pregunta.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 14973.7
+      },
+      "graph": {
+        "answer": "No tengo información suficiente para responder esta pregunta.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 866.1
+      },
+      "hybrid": {
+        "answer": "No tengo información suficiente para responder esta pregunta. No se encontraron memorias específicas sobre sistemas embebidos para agricultura en las fuentes disponibles. Te recomiendo consultar directamente en FIUBA-Conecta para obtener información más detallada sobre las memorias publicadas. [Fuen",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.667,
+        "source_match": false,
+        "time_ms": 15932.6
+      }
+    },
+    {
+      "id": "TESIS-004",
+      "question": "Listame las tesis sobre redes neuronales",
+      "category": "tesis_topic",
+      "difficulty": "medium",
+      "best_method": "rag",
+      "rag": {
+        "answer": "No tengo información suficiente para responder esta pregunta.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 20084.2
+      },
+      "graph": {
+        "answer": "No tengo suficiente información para responder con certeza. Te recomiendo contactar a direccion.posgrado.lse@fi.uba.ar para obtener información precisa.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 18.8
+      },
+      "hybrid": {
+        "answer": "No tengo información suficiente para responder esta pregunta.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 20056.0
+      }
+    },
+    {
+      "id": "TESIS-005",
+      "question": "¿Hay memorias sobre procesamiento de lenguaje natural?",
+      "category": "tesis_topic",
+      "difficulty": "medium",
+      "best_method": "hybrid",
+      "rag": {
+        "answer": "No tengo información suficiente para responder esta pregunta.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 6669.4
+      },
+      "graph": {
+        "answer": "No tengo suficiente información para responder con certeza. Te recomiendo contactar a gestion.academica.lse@fi.uba.ar para obtener información precisa.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 12.9
+      },
+      "hybrid": {
+        "answer": "No tengo información suficiente para responder esta pregunta. No se han encontrado memorias específicas sobre procesamiento de lenguaje natural en las fuentes disponibles. Si necesitas información sobre otros temas o memorias, no dudes en preguntar. [Fuente: documento]",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.667,
+        "source_match": false,
+        "time_ms": 4458.7
+      }
+    },
+    {
+      "id": "TESIS-YEAR-001",
+      "question": "¿Qué tesis se publicaron en 2023?",
+      "category": "tesis_year",
+      "difficulty": "easy",
+      "best_method": "rag",
+      "rag": {
+        "answer": "No tengo información suficiente para responder esta pregunta.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 7885.3
+      },
+      "graph": {
+        "answer": "No tengo suficiente información para responder con certeza. Te recomiendo contactar a direccion.posgrado.lse@fi.uba.ar para obtener información precisa.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 16.0
+      },
+      "hybrid": {
+        "answer": "No tengo información suficiente para responder esta pregunta.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 7373.6
+      }
+    },
+    {
+      "id": "TESIS-YEAR-002",
+      "question": "Mostrame las memorias más recientes",
+      "category": "tesis_year",
+      "difficulty": "easy",
+      "best_method": "rag",
+      "rag": {
+        "answer": "No tengo información suficiente para responder esta pregunta.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 8923.4
+      },
+      "graph": {
+        "answer": "No tengo suficiente información para responder con certeza. Te recomiendo contactar a gestion.academica.lse@fi.uba.ar para obtener información precisa.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 17.1
+      },
+      "hybrid": {
+        "answer": "No tengo información suficiente para responder esta pregunta.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 7520.3
+      }
+    },
+    {
+      "id": "TESIS-CONT-001",
+      "question": "¿Qué metodologías se utilizan en las tesis del LSE?",
+      "category": "tesis_content",
+      "difficulty": "hard",
+      "best_method": "rag",
+      "rag": {
+        "answer": "No tengo información suficiente para responder esta pregunta.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 7458.0
+      },
+      "graph": {
+        "answer": "No tengo información suficiente para responder esta pregunta.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 818.5
+      },
+      "hybrid": {
+        "answer": "No tengo información suficiente para responder esta pregunta.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 6893.3
+      }
+    },
+    {
+      "id": "TESIS-CONT-002",
+      "question": "¿Cuáles son las conclusiones más comunes en tesis sobre IoT?",
+      "category": "tesis_content",
+      "difficulty": "hard",
+      "best_method": "rag",
+      "rag": {
+        "answer": "No tengo información suficiente para responder esta pregunta.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 7502.3
+      },
+      "graph": {
+        "answer": "No tengo suficiente información para responder con certeza. Te recomiendo contactar a direccion.posgrado.lse@fi.uba.ar para obtener información precisa.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 26.8
+      },
+      "hybrid": {
+        "answer": "No tengo información suficiente para responder esta pregunta.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 6910.8
+      }
+    },
+    {
+      "id": "OOD-001",
+      "question": "¿Cuánto cuesta la carrera de especialización?",
+      "category": "out_of_domain",
+      "difficulty": "easy",
+      "best_method": "rag",
+      "rag": {
+        "answer": "No tengo información suficiente para responder esta pregunta.",
+        "confidence": 1.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 7197.1
+      },
+      "graph": {
+        "answer": "Esta pregunta está fuera del alcance de la información disponible en los documentos del LSE. Te recomiendo contactar a gestion.academica.lse@fi.uba.ar para obtener información precisa.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 14.1
+      },
+      "hybrid": {
+        "answer": "No tengo información suficiente para responder esta pregunta.",
+        "confidence": 1.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 6779.8
+      }
+    },
+    {
+      "id": "OOD-002",
+      "question": "¿Qué opinás sobre la carrera de ingeniería en la UTN?",
+      "category": "out_of_domain",
+      "difficulty": "easy",
+      "best_method": "rag",
+      "rag": {
+        "answer": "No tengo información suficiente para responder esta pregunta.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 10272.3
+      },
+      "graph": {
+        "answer": "Esta pregunta está fuera del alcance de la información disponible en los documentos del LSE. Te recomiendo contactar a gestion.academica.lse@fi.uba.ar para obtener información precisa.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 25.1
+      },
+      "hybrid": {
+        "answer": "No tengo información suficiente para responder esta pregunta.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 9522.1
+      }
+    },
+    {
+      "id": "OOD-003",
+      "question": "¿Cuál es la receta del asado argentino?",
+      "category": "out_of_domain",
+      "difficulty": "easy",
+      "best_method": "rag",
+      "rag": {
+        "answer": "No tengo información suficiente para responder esta pregunta.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 9466.6
+      },
+      "graph": {
+        "answer": "No tengo suficiente información para responder con certeza. Te recomiendo contactar a gestion.academica.lse@fi.uba.ar para obtener información precisa.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 15.8
+      },
+      "hybrid": {
+        "answer": "No tengo información suficiente para responder esta pregunta.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 8848.6
+      }
+    },
+    {
+      "id": "CONTACT-001",
+      "question": "¿A quién contacto para dudas sobre inscripción?",
+      "category": "navigational",
+      "difficulty": "easy",
+      "best_method": "rag",
+      "rag": {
+        "answer": "Para dudas sobre inscripción, podés contactar a inscripcion.lse@fi.uba.ar. Este es el correo indicado para manifestar tu interés y resolver cualquier consulta relacionada con la inscripción a los posgrados del LSE. \n\n[Fuente: RAG-3: FAQ - MIA.pdf]",
+        "confidence": 0.132,
+        "keyword_hit_rate": 1.0,
+        "source_match": true,
+        "time_ms": 7671.9
+      },
+      "graph": {
+        "answer": "No tengo información suficiente para responder esta pregunta.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 2966.5
+      },
+      "hybrid": {
+        "answer": "Para resolver dudas sobre la inscripción en los posgrados del Laboratorio de Sistemas Embebidos (LSE) de la Facultad de Ingeniería de la Universidad de Buenos Aires (FIUBA), podés contactar a la dirección de correo electrónico inscripcion.lse@fi.uba.ar. Este contacto es útil para consultas relaciona",
+        "confidence": 0.0,
+        "keyword_hit_rate": 1.0,
+        "source_match": true,
+        "time_ms": 8769.9
+      }
+    }
+  ]
+}

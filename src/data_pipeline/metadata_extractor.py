@@ -25,6 +25,12 @@ class DocumentMetadata:
     version_date: Optional[str] = None
     contact_emails: list[str] = field(default_factory=list)
     key_entities: list[str] = field(default_factory=list)
+    # Campos específicos para memorias de tesis
+    author: Optional[str] = None
+    year: Optional[int] = None
+    thesis_topic: Optional[str] = None
+    advisor: Optional[str] = None
+    is_thesis: bool = False
 
     def to_dict(self) -> dict:
         return {
@@ -38,6 +44,11 @@ class DocumentMetadata:
             "version_date": self.version_date,
             "contact_emails": self.contact_emails,
             "key_entities": self.key_entities,
+            "author": self.author,
+            "year": self.year,
+            "thesis_topic": self.thesis_topic,
+            "advisor": self.advisor,
+            "is_thesis": self.is_thesis,
         }
 
 
@@ -212,13 +223,39 @@ class MetadataExtractor:
 
     EMAIL_PATTERN = re.compile(r"[\w.+-]+@[\w.-]+\.[\w]+")
     RESOLUTION_PATTERN = re.compile(r"RESCS-\d{4}-\d+-E-UBA-REC")
+    # Patrón típico de memorias: nombre-apellido-...-YYYY.pdf
+    THESIS_FILENAME_PATTERN = re.compile(
+        r"^(?P<slug>[a-zA-Z0-9\-_áéíóúñ]+?)-(?P<year>\d{4})\.pdf$",
+        re.IGNORECASE,
+    )
+    # Patrones para extraer del contenido del PDF
+    AUTHOR_PATTERN = re.compile(
+        r"(?:Autor|Alumno|Estudiante|Tesista|Maestrando)[\s:]*([A-ZÁÉÍÓÚÑ][\wáéíóúñ]+(?:\s+[A-ZÁÉÍÓÚÑ][\wáéíóúñ]+){1,4})",
+        re.IGNORECASE,
+    )
+    ADVISOR_PATTERN = re.compile(
+        r"(?:Director|Tutor|Director\s+de\s+tesis|Orientador)[\s:]*([A-ZÁÉÍÓÚÑ][\wáéíóúñ]+(?:\s+[A-ZÁÉÍÓÚÑ][\wáéíóúñ]+){1,4})",
+        re.IGNORECASE,
+    )
+    YEAR_PATTERN = re.compile(r"\b(20[0-2]\d)\b")
 
     def __init__(self):
         self.registry = DOCUMENT_REGISTRY
 
     def extract_document_metadata(self, filename: str, text: str) -> DocumentMetadata:
-        """Combina datos del registry con extracción del contenido."""
-        # Buscar en registry (matching flexible)
+        """Combina datos del registry con extracción del contenido.
+
+        Si el archivo coincide con el patrón de memoria de tesis, lo trata
+        como tesis. Sino, busca en el registry administrativo.
+        """
+        # ¿Es una memoria de tesis?
+        thesis_match = self.THESIS_FILENAME_PATTERN.match(filename)
+        is_thesis = thesis_match is not None and not self._is_in_registry(filename)
+
+        if is_thesis:
+            return self._extract_thesis_metadata(filename, text, thesis_match)
+
+        # Documento administrativo
         registry_data = self._find_in_registry(filename)
 
         metadata = DocumentMetadata(
@@ -229,6 +266,7 @@ class MetadataExtractor:
             degree_level=registry_data.get("degree_level", ""),
             topics=registry_data.get("topics", []),
             version_date=registry_data.get("version", None),
+            is_thesis=False,
         )
 
         # Enriquecer con extracción del contenido
@@ -249,6 +287,65 @@ class MetadataExtractor:
 
         return metadata
 
+    def _is_in_registry(self, filename: str) -> bool:
+        """Determina si el archivo está en el registry administrativo."""
+        if filename in self.registry:
+            return True
+        filename_lower = filename.lower()
+        for reg_name in self.registry:
+            if reg_name.lower() in filename_lower or filename_lower in reg_name.lower():
+                return True
+        return False
+
+    def _extract_thesis_metadata(
+        self, filename: str, text: str, match: re.Match
+    ) -> DocumentMetadata:
+        """Extrae metadatos específicos de una memoria de tesis."""
+        slug = match.group("slug")
+        year = int(match.group("year"))
+
+        # Heurística: las primeras 1-3 palabras del slug suelen ser el autor
+        slug_parts = re.split(r"[-_]", slug)
+        author_from_filename = " ".join(p.capitalize() for p in slug_parts[:2])
+
+        # Buscar autor y director en el contenido
+        head_text = text[:5000]  # Primeras páginas
+        author_match = self.AUTHOR_PATTERN.search(head_text)
+        author = author_match.group(1).strip() if author_match else author_from_filename
+
+        advisor_match = self.ADVISOR_PATTERN.search(head_text)
+        advisor = advisor_match.group(1).strip() if advisor_match else None
+
+        # El "tema" viene del resto del slug
+        topic_slug = " ".join(slug_parts[2:]) if len(slug_parts) > 2 else slug
+        thesis_topic = topic_slug.replace("-", " ").replace("_", " ").strip().title()
+
+        # Detectar programas mencionados
+        program_codes = self._extract_program_references(text[:3000])
+        # Detectar topics
+        detected_topics = self._extract_topics(text)
+
+        # Determinar nivel
+        degree_level = "maestria"  # Por defecto, las memorias del LSE son de maestría
+        text_lower = text[:2000].lower()
+        if "especializaci" in text_lower:
+            degree_level = "especializacion"
+
+        return DocumentMetadata(
+            filename=filename,
+            document_type="memoria_tesis",
+            program_codes=program_codes,
+            program_full_names=[],
+            degree_level=degree_level,
+            topics=detected_topics + ["tesis", "memoria_final"],
+            contact_emails=self._extract_emails(text),
+            author=author,
+            year=year,
+            thesis_topic=thesis_topic,
+            advisor=advisor,
+            is_thesis=True,
+        )
+
     def extract_chunk_metadata(
         self, chunk_text: str, doc_metadata: DocumentMetadata
     ) -> dict:
@@ -258,6 +355,18 @@ class MetadataExtractor:
             "program_codes": list(doc_metadata.program_codes),
             "degree_level": doc_metadata.degree_level,
         }
+
+        # Si es tesis, agregar campos
+        if doc_metadata.is_thesis:
+            chunk_meta["is_thesis"] = True
+            if doc_metadata.author:
+                chunk_meta["author"] = doc_metadata.author
+            if doc_metadata.year:
+                chunk_meta["year"] = doc_metadata.year
+            if doc_metadata.thesis_topic:
+                chunk_meta["thesis_topic"] = doc_metadata.thesis_topic
+            if doc_metadata.advisor:
+                chunk_meta["advisor"] = doc_metadata.advisor
 
         # Topics específicos del chunk
         chunk_topics = self._extract_topics(chunk_text)

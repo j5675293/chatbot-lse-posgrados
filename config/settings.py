@@ -19,13 +19,17 @@ class Settings(BaseSettings):
     EVALUATION_DIR: Path = Path(__file__).resolve().parent.parent / "data" / "evaluation"
 
     # ── LLM ────────────────────────────────────────────────
-    LLM_BACKEND: str = "ollama"
-    LLM_MODEL: str = "llama3"
+    LLM_BACKEND: str = "openai"
+    LLM_MODEL: str = "gpt-4o-mini"
     OLLAMA_BASE_URL: str = "http://localhost:11434"
     OPENAI_API_KEY: str = ""
-    OPENAI_MODEL: str = "gpt-3.5-turbo"
+    OPENAI_MODEL: str = "gpt-4o-mini"
     LLM_TEMPERATURE: float = 0.1
     LLM_MAX_TOKENS: int = 1024
+
+    # ── Fuentes de PDFs ────────────────────────────────────
+    PDF_SOURCE_URL: str = "https://fiuba-conecta.vercel.app/"
+    PDF_BASE_URL: str = "https://lse-posgrados-files.fi.uba.ar/tesis/"
 
     # ── Embeddings ─────────────────────────────────────────
     EMBEDDING_MODEL: str = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
