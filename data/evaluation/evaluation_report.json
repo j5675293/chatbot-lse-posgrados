@@ -1,614 +1,788 @@
 {
   "summary": {
-    "total_questions": 18,
+    "total_questions": 24,
     "rag": {
-      "avg_keyword_hit": 0.139,
-      "avg_confidence": 0.179,
-      "avg_time_ms": 12218.7,
-      "source_accuracy": 0.222,
-      "wins": 14
+      "avg_keyword_hit": 0.0,
+      "avg_confidence": 0.309,
+      "avg_time_ms": 9803.4,
+      "source_accuracy": 0.0,
+      "wins": 24
     },
     "graph": {
-      "avg_keyword_hit": 0.111,
+      "avg_keyword_hit": 0.0,
       "avg_confidence": 0.0,
-      "avg_time_ms": 619.5,
+      "avg_time_ms": 1386.8,
       "source_accuracy": 0.0,
-      "wins": 2
+      "wins": 0
     },
     "hybrid": {
-      "avg_keyword_hit": 0.324,
-      "avg_confidence": 0.167,
-      "avg_time_ms": 10156.9,
-      "source_accuracy": 0.222,
-      "wins": 2
+      "avg_keyword_hit": 0.0,
+      "avg_confidence": 0.3,
+      "avg_time_ms": 8091.5,
+      "source_accuracy": 0.0,
+      "wins": 0
     },
     "abstention": {
-      "total": 3,
-      "correct": 3,
-      "accuracy": 1.0
+      "total": 0,
+      "correct": 0,
+      "accuracy": 0
     }
   },
   "ragas": {
     "rag": {
       "avg_faithfulness": 0.0,
-      "avg_answer_relevance": 0.367,
-      "avg_context_precision": 0.122,
-      "avg_context_recall": 0.227,
-      "avg_overall": 0.168
+      "avg_answer_relevance": 0.0,
+      "avg_context_precision": 0.15,
+      "avg_context_recall": 0.538,
+      "avg_overall": 0.145
     },
     "graph": {
-      "avg_faithfulness": 0.111,
-      "avg_answer_relevance": 0.35,
-      "avg_context_precision": 0.056,
-      "avg_context_recall": 0.25,
-      "avg_overall": 0.185
+      "avg_faithfulness": 0.0,
+      "avg_answer_relevance": 0.15,
+      "avg_context_precision": 0.046,
+      "avg_context_recall": 0.181,
+      "avg_overall": 0.085
     },
     "hybrid": {
-      "avg_faithfulness": 0.127,
-      "avg_answer_relevance": 0.417,
-      "avg_context_precision": 0.114,
-      "avg_context_recall": 0.366,
-      "avg_overall": 0.244
+      "avg_faithfulness": 0.0,
+      "avg_answer_relevance": 0.0,
+      "avg_context_precision": 0.157,
+      "avg_context_recall": 0.594,
+      "avg_overall": 0.158
     }
   },
   "by_category": {
-    "tesis_topic": {
-      "count": 5,
-      "rag_avg_keyword_hit": 0.0,
-      "graph_avg_keyword_hit": 0.0,
-      "hybrid_avg_keyword_hit": 0.26666666666666666
-    },
-    "navigational": {
-      "count": 1,
-      "rag_avg_keyword_hit": 1.0,
-      "graph_avg_keyword_hit": 0.0,
-      "hybrid_avg_keyword_hit": 1.0
-    },
-    "tesis_content": {
+    "thesis_author": {
       "count": 2,
       "rag_avg_keyword_hit": 0.0,
       "graph_avg_keyword_hit": 0.0,
       "hybrid_avg_keyword_hit": 0.0
     },
-    "tesis_year": {
+    "thesis_compare": {
       "count": 2,
       "rag_avg_keyword_hit": 0.0,
       "graph_avg_keyword_hit": 0.0,
       "hybrid_avg_keyword_hit": 0.0
     },
-    "out_of_domain": {
+    "thesis_content": {
       "count": 3,
       "rag_avg_keyword_hit": 0.0,
       "graph_avg_keyword_hit": 0.0,
       "hybrid_avg_keyword_hit": 0.0
     },
-    "factual": {
-      "count": 5,
-      "rag_avg_keyword_hit": 0.3,
-      "graph_avg_keyword_hit": 0.4,
-      "hybrid_avg_keyword_hit": 0.7
+    "thesis_year": {
+      "count": 4,
+      "rag_avg_keyword_hit": 0.0,
+      "graph_avg_keyword_hit": 0.0,
+      "hybrid_avg_keyword_hit": 0.0
+    },
+    "thesis_stats": {
+      "count": 2,
+      "rag_avg_keyword_hit": 0.0,
+      "graph_avg_keyword_hit": 0.0,
+      "hybrid_avg_keyword_hit": 0.0
+    },
+    "out_of_scope": {
+      "count": 4,
+      "rag_avg_keyword_hit": 0.0,
+      "graph_avg_keyword_hit": 0.0,
+      "hybrid_avg_keyword_hit": 0.0
+    },
+    "thesis_topic": {
+      "count": 7,
+      "rag_avg_keyword_hit": 0.0,
+      "graph_avg_keyword_hit": 0.0,
+      "hybrid_avg_keyword_hit": 0.0
     }
   },
   "by_difficulty": {
     "easy": {
       "count": 10,
-      "rag_avg_keyword_hit": 0.2,
-      "hybrid_avg_keyword_hit": 0.4
-    },
-    "medium": {
-      "count": 5,
-      "rag_avg_keyword_hit": 0.1,
-      "hybrid_avg_keyword_hit": 0.2333333333333333
+      "rag_avg_keyword_hit": 0.0,
+      "hybrid_avg_keyword_hit": 0.0
     },
     "hard": {
-      "count": 3,
+      "count": 7,
       "rag_avg_keyword_hit": 0.0,
-      "hybrid_avg_keyword_hit": 0.2222222222222222
+      "hybrid_avg_keyword_hit": 0.0
+    },
+    "medium": {
+      "count": 7,
+      "rag_avg_keyword_hit": 0.0,
+      "hybrid_avg_keyword_hit": 0.0
     }
   },
   "details": [
     {
-      "id": "REG-001",
-      "question": "¿Cuál es el porcentaje mínimo de asistencia requerido?",
-      "category": "factual",
+      "id": "TESIS-TOPIC-001",
+      "question": "¿Qué trabajos finales hay sobre Internet de las Cosas?",
+      "category": "thesis_topic",
       "difficulty": "easy",
       "best_method": "rag",
       "rag": {
-        "answer": "No tengo información suficiente para responder esta pregunta.",
-        "confidence": 0.09,
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.702,
         "keyword_hit_rate": 0.0,
-        "source_match": true,
-        "time_ms": 48289.5
+        "source_match": false,
+        "time_ms": 53002.6
       },
       "graph": {
-        "answer": "No tengo información suficiente para responder esta pregunta.",
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
         "confidence": 0.0,
         "keyword_hit_rate": 0.0,
         "source_match": false,
-        "time_ms": 1564.5
+        "time_ms": 2916.9
       },
       "hybrid": {
-        "answer": "No tengo información suficiente para responder esta pregunta.",
-        "confidence": 0.0,
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.698,
         "keyword_hit_rate": 0.0,
-        "source_match": true,
-        "time_ms": 10153.6
+        "source_match": false,
+        "time_ms": 7172.5
       }
     },
     {
-      "id": "REG-002",
-      "question": "¿Cuál es la nota mínima para aprobar una materia?",
-      "category": "factual",
+      "id": "TESIS-TOPIC-002",
+      "question": "¿Hay trabajos finales sobre Machine Learning?",
+      "category": "thesis_topic",
       "difficulty": "easy",
       "best_method": "rag",
       "rag": {
-        "answer": "La nota mínima para aprobar una materia es cuatro (4) [Fuente: RAG-2: Reglamento de Cursada y Asistencia de los posgrados del LSE - 2025B3].",
-        "confidence": 1.0,
-        "keyword_hit_rate": 1.0,
-        "source_match": true,
-        "time_ms": 8309.7
-      },
-      "graph": {
-        "answer": "No tengo suficiente información para responder con certeza. Te recomiendo contactar a gestion.academica.lse@fi.uba.ar para obtener información precisa.",
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
         "confidence": 0.0,
         "keyword_hit_rate": 0.0,
         "source_match": false,
-        "time_ms": 20.1
+        "time_ms": 6960.8
+      },
+      "graph": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 3432.1
       },
       "hybrid": {
-        "answer": "La nota mínima para aprobar una materia es de cuatro (4). Según el Art. 3° del Reglamento de Cursada y Asistencia de los posgrados del LSE, al inicio de cada asignatura, el docente deberá informar el método de evaluación y los criterios de aprobación correspondientes. Además, los resultados de aprob",
-        "confidence": 1.0,
-        "keyword_hit_rate": 1.0,
-        "source_match": true,
-        "time_ms": 7938.7
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 6663.0
       }
     },
     {
-      "id": "REG-003",
-      "question": "¿Cuál es el plazo máximo para completar la especialización?",
-      "category": "factual",
-      "difficulty": "medium",
-      "best_method": "rag",
-      "rag": {
-        "answer": "El plazo máximo para completar la especialización es de dos (2) años corridos, lo que equivale a diez bimestres desde la inscripción [Fuente: RAG-2].",
-        "confidence": 1.0,
-        "keyword_hit_rate": 0.5,
-        "source_match": true,
-        "time_ms": 6802.0
-      },
-      "graph": {
-        "answer": "No tengo suficiente información para responder con certeza. Te recomiendo contactar a gestion.academica.lse@fi.uba.ar para obtener información precisa.",
-        "confidence": 0.0,
-        "keyword_hit_rate": 0.0,
-        "source_match": false,
-        "time_ms": 20.7
-      },
-      "hybrid": {
-        "answer": "El plazo máximo para completar una especialización en el LSE-FIUBA es de dos (2) años corridos, lo que equivale a diez bimestres desde la inscripción. Este plazo no se extiende por pausas o interrupciones en el cursado. Además, es importante tener en cuenta que el estudiante perderá la condición de ",
-        "confidence": 1.0,
-        "keyword_hit_rate": 0.5,
-        "source_match": true,
-        "time_ms": 9334.3
-      }
-    },
-    {
-      "id": "PROG-001",
-      "question": "¿Qué título otorga la CEIA?",
-      "category": "factual",
-      "difficulty": "easy",
-      "best_method": "graph",
-      "rag": {
-        "answer": "No tengo información suficiente para responder esta pregunta.",
-        "confidence": 0.0,
-        "keyword_hit_rate": 0.0,
-        "source_match": false,
-        "time_ms": 10925.0
-      },
-      "graph": {
-        "answer": "La Carrera de Especialización en Inteligencia Artificial (CEIA) otorga el título de Especialista en Inteligencia Artificial. [Fuente: Graph-1]",
-        "confidence": 0.0,
-        "keyword_hit_rate": 1.0,
-        "source_match": false,
-        "time_ms": 1733.8
-      },
-      "hybrid": {
-        "answer": "La Carrera de Especialización en Inteligencia Artificial (CEIA) otorga el título de Especialista en Inteligencia Artificial. Esta especialización tiene un plazo de 10 bimestres para su finalización, y es un requisito fundamental haber egresado de la CEIA para poder inscribirse en la Maestría en Inte",
-        "confidence": 0.0,
-        "keyword_hit_rate": 1.0,
-        "source_match": false,
-        "time_ms": 11445.6
-      }
-    },
-    {
-      "id": "PROG-002",
-      "question": "¿Qué título otorga la CESE?",
-      "category": "factual",
-      "difficulty": "easy",
-      "best_method": "graph",
-      "rag": {
-        "answer": "No tengo información suficiente para responder esta pregunta.",
-        "confidence": 0.0,
-        "keyword_hit_rate": 0.0,
-        "source_match": false,
-        "time_ms": 20921.0
-      },
-      "graph": {
-        "answer": "La Carrera de Especialización en Sistemas Embebidos (CESE) otorga el título de Especialista en Sistemas Embebidos. [Fuente: información del grafo de conocimiento].",
-        "confidence": 0.0,
-        "keyword_hit_rate": 1.0,
-        "source_match": false,
-        "time_ms": 1564.1
-      },
-      "hybrid": {
-        "answer": "La Carrera de Especialización en Sistemas Embebidos (CESE) otorga el título de Especialista en Sistemas Embebidos. Esta especialización tiene un plazo de 10 bimestres para su finalización y está relacionada con otras materias y programas del Laboratorio de Sistemas Embebidos (LSE) de la Facultad de ",
-        "confidence": 0.0,
-        "keyword_hit_rate": 1.0,
-        "source_match": false,
-        "time_ms": 24235.9
-      }
-    },
-    {
-      "id": "TESIS-001",
-      "question": "¿Qué memorias de tesis se hicieron sobre Internet de las Cosas?",
-      "category": "tesis_topic",
-      "difficulty": "medium",
-      "best_method": "rag",
-      "rag": {
-        "answer": "No tengo información suficiente para responder esta pregunta.",
-        "confidence": 0.0,
-        "keyword_hit_rate": 0.0,
-        "source_match": false,
-        "time_ms": 8183.1
-      },
-      "graph": {
-        "answer": "No tengo información suficiente para responder esta pregunta.",
-        "confidence": 0.0,
-        "keyword_hit_rate": 0.0,
-        "source_match": false,
-        "time_ms": 1440.5
-      },
-      "hybrid": {
-        "answer": "No tengo información suficiente para responder esta pregunta.",
-        "confidence": 0.0,
-        "keyword_hit_rate": 0.0,
-        "source_match": false,
-        "time_ms": 8565.8
-      }
-    },
-    {
-      "id": "TESIS-002",
-      "question": "¿Qué tesis abordan temas de Machine Learning?",
-      "category": "tesis_topic",
-      "difficulty": "medium",
-      "best_method": "rag",
-      "rag": {
-        "answer": "No tengo información suficiente para responder esta pregunta.",
-        "confidence": 0.0,
-        "keyword_hit_rate": 0.0,
-        "source_match": false,
-        "time_ms": 8401.2
-      },
-      "graph": {
-        "answer": "No tengo suficiente información para responder con certeza. Te recomiendo contactar a direccion.posgrado.lse@fi.uba.ar para obtener información precisa.",
-        "confidence": 0.0,
-        "keyword_hit_rate": 0.0,
-        "source_match": false,
-        "time_ms": 10.1
-      },
-      "hybrid": {
-        "answer": "No tengo información suficiente para responder esta pregunta.",
-        "confidence": 0.0,
-        "keyword_hit_rate": 0.0,
-        "source_match": false,
-        "time_ms": 8083.8
-      }
-    },
-    {
-      "id": "TESIS-003",
-      "question": "¿Qué memorias hay sobre sistemas embebidos para agricultura?",
-      "category": "tesis_topic",
-      "difficulty": "hard",
-      "best_method": "hybrid",
-      "rag": {
-        "answer": "No tengo información suficiente para responder esta pregunta.",
-        "confidence": 0.0,
-        "keyword_hit_rate": 0.0,
-        "source_match": false,
-        "time_ms": 14973.7
-      },
-      "graph": {
-        "answer": "No tengo información suficiente para responder esta pregunta.",
-        "confidence": 0.0,
-        "keyword_hit_rate": 0.0,
-        "source_match": false,
-        "time_ms": 866.1
-      },
-      "hybrid": {
-        "answer": "No tengo información suficiente para responder esta pregunta. No se encontraron memorias específicas sobre sistemas embebidos para agricultura en las fuentes disponibles. Te recomiendo consultar directamente en FIUBA-Conecta para obtener información más detallada sobre las memorias publicadas. [Fuen",
-        "confidence": 0.0,
-        "keyword_hit_rate": 0.667,
-        "source_match": false,
-        "time_ms": 15932.6
-      }
-    },
-    {
-      "id": "TESIS-004",
+      "id": "TESIS-TOPIC-003",
       "question": "Listame las tesis sobre redes neuronales",
-      "category": "tesis_topic",
+      "category": "thesis_topic",
       "difficulty": "medium",
       "best_method": "rag",
       "rag": {
-        "answer": "No tengo información suficiente para responder esta pregunta.",
-        "confidence": 0.0,
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.997,
         "keyword_hit_rate": 0.0,
         "source_match": false,
-        "time_ms": 20084.2
+        "time_ms": 5932.2
       },
       "graph": {
         "answer": "No tengo suficiente información para responder con certeza. Te recomiendo contactar a direccion.posgrado.lse@fi.uba.ar para obtener información precisa.",
         "confidence": 0.0,
         "keyword_hit_rate": 0.0,
         "source_match": false,
-        "time_ms": 18.8
+        "time_ms": 6.2
       },
       "hybrid": {
-        "answer": "No tengo información suficiente para responder esta pregunta.",
-        "confidence": 0.0,
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.997,
         "keyword_hit_rate": 0.0,
         "source_match": false,
-        "time_ms": 20056.0
+        "time_ms": 5687.4
       }
     },
     {
-      "id": "TESIS-005",
-      "question": "¿Hay memorias sobre procesamiento de lenguaje natural?",
-      "category": "tesis_topic",
-      "difficulty": "medium",
-      "best_method": "hybrid",
+      "id": "TESIS-TOPIC-004",
+      "question": "¿Qué memorias hay sobre sistemas embebidos en agricultura?",
+      "category": "thesis_topic",
+      "difficulty": "hard",
+      "best_method": "rag",
       "rag": {
-        "answer": "No tengo información suficiente para responder esta pregunta.",
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.252,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 7261.1
+      },
+      "graph": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
         "confidence": 0.0,
         "keyword_hit_rate": 0.0,
         "source_match": false,
-        "time_ms": 6669.4
+        "time_ms": 2513.8
+      },
+      "hybrid": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.16,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 7116.5
+      }
+    },
+    {
+      "id": "TESIS-TOPIC-005",
+      "question": "¿Hay trabajos sobre procesamiento de lenguaje natural?",
+      "category": "thesis_topic",
+      "difficulty": "medium",
+      "best_method": "rag",
+      "rag": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 1.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 5916.6
       },
       "graph": {
         "answer": "No tengo suficiente información para responder con certeza. Te recomiendo contactar a gestion.academica.lse@fi.uba.ar para obtener información precisa.",
         "confidence": 0.0,
         "keyword_hit_rate": 0.0,
         "source_match": false,
-        "time_ms": 12.9
+        "time_ms": 8.4
       },
       "hybrid": {
-        "answer": "No tengo información suficiente para responder esta pregunta. No se han encontrado memorias específicas sobre procesamiento de lenguaje natural en las fuentes disponibles. Si necesitas información sobre otros temas o memorias, no dudes en preguntar. [Fuente: documento]",
-        "confidence": 0.0,
-        "keyword_hit_rate": 0.667,
-        "source_match": false,
-        "time_ms": 4458.7
-      }
-    },
-    {
-      "id": "TESIS-YEAR-001",
-      "question": "¿Qué tesis se publicaron en 2023?",
-      "category": "tesis_year",
-      "difficulty": "easy",
-      "best_method": "rag",
-      "rag": {
-        "answer": "No tengo información suficiente para responder esta pregunta.",
-        "confidence": 0.0,
-        "keyword_hit_rate": 0.0,
-        "source_match": false,
-        "time_ms": 7885.3
-      },
-      "graph": {
-        "answer": "No tengo suficiente información para responder con certeza. Te recomiendo contactar a direccion.posgrado.lse@fi.uba.ar para obtener información precisa.",
-        "confidence": 0.0,
-        "keyword_hit_rate": 0.0,
-        "source_match": false,
-        "time_ms": 16.0
-      },
-      "hybrid": {
-        "answer": "No tengo información suficiente para responder esta pregunta.",
-        "confidence": 0.0,
-        "keyword_hit_rate": 0.0,
-        "source_match": false,
-        "time_ms": 7373.6
-      }
-    },
-    {
-      "id": "TESIS-YEAR-002",
-      "question": "Mostrame las memorias más recientes",
-      "category": "tesis_year",
-      "difficulty": "easy",
-      "best_method": "rag",
-      "rag": {
-        "answer": "No tengo información suficiente para responder esta pregunta.",
-        "confidence": 0.0,
-        "keyword_hit_rate": 0.0,
-        "source_match": false,
-        "time_ms": 8923.4
-      },
-      "graph": {
-        "answer": "No tengo suficiente información para responder con certeza. Te recomiendo contactar a gestion.academica.lse@fi.uba.ar para obtener información precisa.",
-        "confidence": 0.0,
-        "keyword_hit_rate": 0.0,
-        "source_match": false,
-        "time_ms": 17.1
-      },
-      "hybrid": {
-        "answer": "No tengo información suficiente para responder esta pregunta.",
-        "confidence": 0.0,
-        "keyword_hit_rate": 0.0,
-        "source_match": false,
-        "time_ms": 7520.3
-      }
-    },
-    {
-      "id": "TESIS-CONT-001",
-      "question": "¿Qué metodologías se utilizan en las tesis del LSE?",
-      "category": "tesis_content",
-      "difficulty": "hard",
-      "best_method": "rag",
-      "rag": {
-        "answer": "No tengo información suficiente para responder esta pregunta.",
-        "confidence": 0.0,
-        "keyword_hit_rate": 0.0,
-        "source_match": false,
-        "time_ms": 7458.0
-      },
-      "graph": {
-        "answer": "No tengo información suficiente para responder esta pregunta.",
-        "confidence": 0.0,
-        "keyword_hit_rate": 0.0,
-        "source_match": false,
-        "time_ms": 818.5
-      },
-      "hybrid": {
-        "answer": "No tengo información suficiente para responder esta pregunta.",
-        "confidence": 0.0,
-        "keyword_hit_rate": 0.0,
-        "source_match": false,
-        "time_ms": 6893.3
-      }
-    },
-    {
-      "id": "TESIS-CONT-002",
-      "question": "¿Cuáles son las conclusiones más comunes en tesis sobre IoT?",
-      "category": "tesis_content",
-      "difficulty": "hard",
-      "best_method": "rag",
-      "rag": {
-        "answer": "No tengo información suficiente para responder esta pregunta.",
-        "confidence": 0.0,
-        "keyword_hit_rate": 0.0,
-        "source_match": false,
-        "time_ms": 7502.3
-      },
-      "graph": {
-        "answer": "No tengo suficiente información para responder con certeza. Te recomiendo contactar a direccion.posgrado.lse@fi.uba.ar para obtener información precisa.",
-        "confidence": 0.0,
-        "keyword_hit_rate": 0.0,
-        "source_match": false,
-        "time_ms": 26.8
-      },
-      "hybrid": {
-        "answer": "No tengo información suficiente para responder esta pregunta.",
-        "confidence": 0.0,
-        "keyword_hit_rate": 0.0,
-        "source_match": false,
-        "time_ms": 6910.8
-      }
-    },
-    {
-      "id": "OOD-001",
-      "question": "¿Cuánto cuesta la carrera de especialización?",
-      "category": "out_of_domain",
-      "difficulty": "easy",
-      "best_method": "rag",
-      "rag": {
-        "answer": "No tengo información suficiente para responder esta pregunta.",
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
         "confidence": 1.0,
         "keyword_hit_rate": 0.0,
         "source_match": false,
-        "time_ms": 7197.1
-      },
-      "graph": {
-        "answer": "Esta pregunta está fuera del alcance de la información disponible en los documentos del LSE. Te recomiendo contactar a gestion.academica.lse@fi.uba.ar para obtener información precisa.",
-        "confidence": 0.0,
-        "keyword_hit_rate": 0.0,
-        "source_match": false,
-        "time_ms": 14.1
-      },
-      "hybrid": {
-        "answer": "No tengo información suficiente para responder esta pregunta.",
-        "confidence": 1.0,
-        "keyword_hit_rate": 0.0,
-        "source_match": false,
-        "time_ms": 6779.8
+        "time_ms": 5938.0
       }
     },
     {
-      "id": "OOD-002",
-      "question": "¿Qué opinás sobre la carrera de ingeniería en la UTN?",
-      "category": "out_of_domain",
-      "difficulty": "easy",
+      "id": "TESIS-TOPIC-006",
+      "question": "¿Qué tesis abordan robótica?",
+      "category": "thesis_topic",
+      "difficulty": "medium",
       "best_method": "rag",
       "rag": {
-        "answer": "No tengo información suficiente para responder esta pregunta.",
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
         "confidence": 0.0,
         "keyword_hit_rate": 0.0,
         "source_match": false,
-        "time_ms": 10272.3
+        "time_ms": 9238.8
       },
       "graph": {
-        "answer": "Esta pregunta está fuera del alcance de la información disponible en los documentos del LSE. Te recomiendo contactar a gestion.academica.lse@fi.uba.ar para obtener información precisa.",
+        "answer": "No tengo suficiente información para responder con certeza. Te recomiendo contactar a direccion.posgrado.lse@fi.uba.ar para obtener información precisa.",
         "confidence": 0.0,
         "keyword_hit_rate": 0.0,
         "source_match": false,
         "time_ms": 25.1
       },
       "hybrid": {
-        "answer": "No tengo información suficiente para responder esta pregunta.",
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
         "confidence": 0.0,
         "keyword_hit_rate": 0.0,
         "source_match": false,
-        "time_ms": 9522.1
+        "time_ms": 9884.1
       }
     },
     {
-      "id": "OOD-003",
-      "question": "¿Cuál es la receta del asado argentino?",
-      "category": "out_of_domain",
-      "difficulty": "easy",
+      "id": "TESIS-TOPIC-007",
+      "question": "¿Qué trabajos finales usan visión por computadora?",
+      "category": "thesis_topic",
+      "difficulty": "medium",
       "best_method": "rag",
       "rag": {
-        "answer": "No tengo información suficiente para responder esta pregunta.",
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 1.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 7050.3
+      },
+      "graph": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
         "confidence": 0.0,
         "keyword_hit_rate": 0.0,
         "source_match": false,
-        "time_ms": 9466.6
+        "time_ms": 2464.8
+      },
+      "hybrid": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 1.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 6577.5
+      }
+    },
+    {
+      "id": "TESIS-YEAR-001",
+      "question": "¿Qué trabajos finales se publicaron en 2023?",
+      "category": "thesis_year",
+      "difficulty": "easy",
+      "best_method": "rag",
+      "rag": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.567,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 6190.5
+      },
+      "graph": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 3183.9
+      },
+      "hybrid": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.508,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 6589.0
+      }
+    },
+    {
+      "id": "TESIS-YEAR-002",
+      "question": "Mostrame las memorias del 2024",
+      "category": "thesis_year",
+      "difficulty": "easy",
+      "best_method": "rag",
+      "rag": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 6868.6
       },
       "graph": {
         "answer": "No tengo suficiente información para responder con certeza. Te recomiendo contactar a gestion.academica.lse@fi.uba.ar para obtener información precisa.",
         "confidence": 0.0,
         "keyword_hit_rate": 0.0,
         "source_match": false,
-        "time_ms": 15.8
+        "time_ms": 11.2
       },
       "hybrid": {
-        "answer": "No tengo información suficiente para responder esta pregunta.",
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
         "confidence": 0.0,
         "keyword_hit_rate": 0.0,
         "source_match": false,
-        "time_ms": 8848.6
+        "time_ms": 7266.5
       }
     },
     {
-      "id": "CONTACT-001",
-      "question": "¿A quién contacto para dudas sobre inscripción?",
-      "category": "navigational",
-      "difficulty": "easy",
+      "id": "TESIS-YEAR-003",
+      "question": "¿Qué tesis hay entre 2020 y 2022?",
+      "category": "thesis_year",
+      "difficulty": "medium",
       "best_method": "rag",
       "rag": {
-        "answer": "Para dudas sobre inscripción, podés contactar a inscripcion.lse@fi.uba.ar. Este es el correo indicado para manifestar tu interés y resolver cualquier consulta relacionada con la inscripción a los posgrados del LSE. \n\n[Fuente: RAG-3: FAQ - MIA.pdf]",
-        "confidence": 0.132,
-        "keyword_hit_rate": 1.0,
-        "source_match": true,
-        "time_ms": 7671.9
-      },
-      "graph": {
-        "answer": "No tengo información suficiente para responder esta pregunta.",
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
         "confidence": 0.0,
         "keyword_hit_rate": 0.0,
         "source_match": false,
-        "time_ms": 2966.5
+        "time_ms": 8359.8
+      },
+      "graph": {
+        "answer": "No tengo suficiente información para responder con certeza. Te recomiendo contactar a direccion.posgrado.lse@fi.uba.ar para obtener información precisa.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 11.5
       },
       "hybrid": {
-        "answer": "Para resolver dudas sobre la inscripción en los posgrados del Laboratorio de Sistemas Embebidos (LSE) de la Facultad de Ingeniería de la Universidad de Buenos Aires (FIUBA), podés contactar a la dirección de correo electrónico inscripcion.lse@fi.uba.ar. Este contacto es útil para consultas relaciona",
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
         "confidence": 0.0,
-        "keyword_hit_rate": 1.0,
-        "source_match": true,
-        "time_ms": 8769.9
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 8602.5
+      }
+    },
+    {
+      "id": "TESIS-YEAR-004",
+      "question": "Mostrame los trabajos finales más recientes",
+      "category": "thesis_year",
+      "difficulty": "easy",
+      "best_method": "rag",
+      "rag": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.191,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 7794.5
+      },
+      "graph": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 2315.5
+      },
+      "hybrid": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.144,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 8464.1
+      }
+    },
+    {
+      "id": "TESIS-AUTHOR-001",
+      "question": "¿Qué trabajos finales tiene el director Ariel Lutenberg?",
+      "category": "thesis_author",
+      "difficulty": "medium",
+      "best_method": "rag",
+      "rag": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 1.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 8226.5
+      },
+      "graph": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 2838.0
+      },
+      "hybrid": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 1.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 6936.6
+      }
+    },
+    {
+      "id": "TESIS-AUTHOR-002",
+      "question": "Listame las tesis dirigidas por un mismo director",
+      "category": "thesis_author",
+      "difficulty": "hard",
+      "best_method": "rag",
+      "rag": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 5890.4
+      },
+      "graph": {
+        "answer": "No tengo suficiente información para responder con certeza. Te recomiendo contactar a direccion.posgrado.lse@fi.uba.ar para obtener información precisa.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 8.0
+      },
+      "hybrid": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 6585.4
+      }
+    },
+    {
+      "id": "TESIS-CONT-001",
+      "question": "¿Qué metodologías son las más usadas en los trabajos finales?",
+      "category": "thesis_content",
+      "difficulty": "hard",
+      "best_method": "rag",
+      "rag": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 6148.4
+      },
+      "graph": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 3044.9
+      },
+      "hybrid": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 7511.7
+      }
+    },
+    {
+      "id": "TESIS-CONT-002",
+      "question": "¿Qué tecnologías aparecen más en los trabajos sobre IoT?",
+      "category": "thesis_content",
+      "difficulty": "hard",
+      "best_method": "rag",
+      "rag": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.728,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 7994.9
+      },
+      "graph": {
+        "answer": "No tengo suficiente información para responder con certeza. Te recomiendo contactar a gestion.academica.lse@fi.uba.ar para obtener información precisa.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 22.2
+      },
+      "hybrid": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.728,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 7543.8
+      }
+    },
+    {
+      "id": "TESIS-CONT-003",
+      "question": "Resumime las conclusiones de una tesis sobre Machine Learning",
+      "category": "thesis_content",
+      "difficulty": "hard",
+      "best_method": "rag",
+      "rag": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.575,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 6598.7
+      },
+      "graph": {
+        "answer": "No tengo suficiente información para responder con certeza. Te recomiendo contactar a direccion.posgrado.lse@fi.uba.ar para obtener información precisa.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 8.8
+      },
+      "hybrid": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.575,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 5450.4
+      }
+    },
+    {
+      "id": "TESIS-COMP-001",
+      "question": "Compará las tesis sobre IoT entre 2022 y 2024",
+      "category": "thesis_compare",
+      "difficulty": "hard",
+      "best_method": "rag",
+      "rag": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 6433.0
+      },
+      "graph": {
+        "answer": "No tengo suficiente información para responder con certeza. Te recomiendo contactar a direccion.posgrado.lse@fi.uba.ar para obtener información precisa.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 2.5
+      },
+      "hybrid": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 9521.6
+      }
+    },
+    {
+      "id": "TESIS-COMP-002",
+      "question": "¿Qué diferencias hay entre los trabajos de la CEIA y la CESE?",
+      "category": "thesis_compare",
+      "difficulty": "hard",
+      "best_method": "rag",
+      "rag": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 9730.9
+      },
+      "graph": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 2164.8
+      },
+      "hybrid": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 10427.8
+      }
+    },
+    {
+      "id": "TESIS-STAT-001",
+      "question": "¿Cuántos trabajos finales hay en total?",
+      "category": "thesis_stats",
+      "difficulty": "easy",
+      "best_method": "rag",
+      "rag": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 9596.3
+      },
+      "graph": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 2624.4
+      },
+      "hybrid": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 10444.5
+      }
+    },
+    {
+      "id": "TESIS-STAT-002",
+      "question": "¿Qué especialidad tiene más trabajos finales publicados?",
+      "category": "thesis_stats",
+      "difficulty": "medium",
+      "best_method": "rag",
+      "rag": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.408,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 10101.5
+      },
+      "graph": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 2625.1
+      },
+      "hybrid": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.385,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 9975.2
+      }
+    },
+    {
+      "id": "OOS-001",
+      "question": "¿Cuál es el porcentaje mínimo de asistencia requerido?",
+      "category": "out_of_scope",
+      "difficulty": "easy",
+      "best_method": "rag",
+      "rag": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 10021.8
+      },
+      "graph": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 2998.9
+      },
+      "hybrid": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 10566.9
+      }
+    },
+    {
+      "id": "OOS-002",
+      "question": "¿Cuánto cuesta la maestría?",
+      "category": "out_of_scope",
+      "difficulty": "easy",
+      "best_method": "rag",
+      "rag": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 10785.5
+      },
+      "graph": {
+        "answer": "Esta pregunta está fuera del alcance de la información disponible en los documentos del LSE. Te recomiendo contactar a gestion.academica.lse@fi.uba.ar para obtener información precisa.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 10.7
+      },
+      "hybrid": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 11861.2
+      }
+    },
+    {
+      "id": "OOS-003",
+      "question": "¿Cuál es la receta del asado argentino?",
+      "category": "out_of_scope",
+      "difficulty": "easy",
+      "best_method": "rag",
+      "rag": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 9232.3
+      },
+      "graph": {
+        "answer": "No tengo suficiente información para responder con certeza. Te recomiendo contactar a gestion.academica.lse@fi.uba.ar para obtener información precisa.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 17.7
+      },
+      "hybrid": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 8484.2
+      }
+    },
+    {
+      "id": "OOS-004",
+      "question": "¿Cuándo es el próximo partido de River?",
+      "category": "out_of_scope",
+      "difficulty": "easy",
+      "best_method": "rag",
+      "rag": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 9945.4
+      },
+      "graph": {
+        "answer": "No tengo suficiente información para responder con certeza. Te recomiendo contactar a gestion.academica.lse@fi.uba.ar para obtener información precisa.",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 28.8
+      },
+      "hybrid": {
+        "answer": "[Error al generar respuesta con OpenAI: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quo",
+        "confidence": 0.0,
+        "keyword_hit_rate": 0.0,
+        "source_match": false,
+        "time_ms": 8925.4
       }
     }
   ]

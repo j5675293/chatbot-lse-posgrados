@@ -1,36 +1,42 @@
 """
-Extracción de metadatos para documentos del LSE-FIUBA.
-Registry de los 13 documentos + extracción automática de entidades.
+Extracción de metadatos para trabajos finales del LSE-FIUBA / FIUBA-Conecta.
+
+Reconoce el patrón de filename `<slug>-<año>.pdf` típico de las memorias
+publicadas en https://fiuba-conecta.vercel.app/ y enriquece los metadatos
+con información extraída del contenido del PDF (autor, director, programa,
+tema, tecnologías).
 
 Autor: Juan Ruiz Otondo - CEIA FIUBA
 """
 
+from __future__ import annotations
+
+import logging
 import re
 from dataclasses import dataclass, field
 from typing import Optional
-import logging
 
 logger = logging.getLogger(__name__)
 
 
 @dataclass
 class DocumentMetadata:
+    """Metadatos de un trabajo final del LSE-FIUBA."""
+
     filename: str
-    document_type: str
+    document_type: str = "memoria_tesis"
     program_codes: list[str] = field(default_factory=list)
     program_full_names: list[str] = field(default_factory=list)
     degree_level: str = ""
     topics: list[str] = field(default_factory=list)
-    resolution_number: Optional[str] = None
-    version_date: Optional[str] = None
     contact_emails: list[str] = field(default_factory=list)
     key_entities: list[str] = field(default_factory=list)
-    # Campos específicos para memorias de tesis
+    # Campos específicos de memorias
     author: Optional[str] = None
     year: Optional[int] = None
     thesis_topic: Optional[str] = None
     advisor: Optional[str] = None
-    is_thesis: bool = False
+    technologies: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict:
         return {
@@ -40,139 +46,60 @@ class DocumentMetadata:
             "program_full_names": self.program_full_names,
             "degree_level": self.degree_level,
             "topics": self.topics,
-            "resolution_number": self.resolution_number,
-            "version_date": self.version_date,
             "contact_emails": self.contact_emails,
             "key_entities": self.key_entities,
             "author": self.author,
             "year": self.year,
             "thesis_topic": self.thesis_topic,
             "advisor": self.advisor,
-            "is_thesis": self.is_thesis,
+            "technologies": self.technologies,
         }
 
 
-# ── Registry de los 13 documentos del LSE ────────────────────────
-DOCUMENT_REGISTRY: dict[str, dict] = {
-    "CEIA.pdf": {
-        "program_codes": ["CEIA"],
-        "program_full_names": ["Carrera de Especialización en Inteligencia Artificial"],
-        "degree_level": "especializacion",
-        "document_type": "resolucion",
-        "topics": ["plan_de_estudios", "requisitos", "titulo", "objetivos"],
-    },
-    "CEIoT.pdf": {
-        "program_codes": ["CEIoT"],
-        "program_full_names": ["Carrera de Especialización en Internet de las Cosas"],
-        "degree_level": "especializacion",
-        "document_type": "resolucion",
-        "topics": ["plan_de_estudios", "requisitos", "titulo", "objetivos"],
-    },
-    "CESE.pdf": {
-        "program_codes": ["CESE"],
-        "program_full_names": ["Carrera de Especialización en Sistemas Embebidos"],
-        "degree_level": "especializacion",
-        "document_type": "resolucion",
-        "topics": ["plan_de_estudios", "requisitos", "titulo", "objetivos"],
-    },
-    "MCB.pdf": {
-        "program_codes": ["MCB"],
-        "program_full_names": ["Maestría en Ciencia de Datos y Bioestadística"],
-        "degree_level": "maestria",
-        "document_type": "resolucion",
-        "topics": ["plan_de_estudios", "requisitos", "titulo", "objetivos", "tesis"],
-    },
-    "MIAE.pdf": {
-        "program_codes": ["MIAE"],
-        "program_full_names": ["Maestría en Inteligencia Artificial Embebida"],
-        "degree_level": "maestria",
-        "document_type": "resolucion",
-        "topics": ["plan_de_estudios", "requisitos", "titulo", "objetivos", "tesis"],
-    },
-    "MIoT.pdf": {
-        "program_codes": ["MIoT"],
-        "program_full_names": ["Maestría en Internet de las Cosas"],
-        "degree_level": "maestria",
-        "document_type": "resolucion",
-        "topics": ["plan_de_estudios", "requisitos", "titulo", "objetivos", "tesis"],
-    },
-    "FAQ - MIA.pdf": {
-        "program_codes": ["MIA", "CEIA"],
-        "program_full_names": [
-            "Maestría en Inteligencia Artificial",
-            "Carrera de Especialización en Inteligencia Artificial",
-        ],
-        "degree_level": "maestria",
-        "document_type": "faq",
-        "topics": [
-            "inscripcion", "requisitos", "materias_optativas",
-            "trabajo_final", "plazos", "preguntas_generales",
-        ],
-    },
-    "FAQ - GdP, GTI, TTFA, TTFB.pdf": {
-        "program_codes": ["ALL"],
-        "program_full_names": ["Todas las carreras del LSE"],
-        "degree_level": "all",
-        "document_type": "faq",
-        "topics": [
-            "gestion_proyectos", "trabajo_final", "inscripcion",
-            "talleres", "gdp", "gti", "ttfa", "ttfb",
-        ],
-    },
-    "FAQ - Materias optativas.pdf": {
-        "program_codes": ["ALL"],
-        "program_full_names": ["Todas las carreras del LSE"],
-        "degree_level": "all",
-        "document_type": "faq",
-        "topics": ["materias_optativas"],
-    },
-    "Reglamento de Cursada y Asistencia de los posgrados del LSE - 2025B3 (1) (1).pdf": {
-        "program_codes": ["ALL"],
-        "program_full_names": ["Todas las carreras del LSE"],
-        "degree_level": "all",
-        "document_type": "reglamento",
-        "topics": [
-            "asistencia", "calificacion", "plazos", "trabajo_final",
-            "readmision", "baja", "aplazos", "normas_convivencia",
-            "evaluacion", "examenes", "prorroga",
-        ],
-        "version": "junio/2025",
-    },
-    "LSE-FIUBA-Trabajo-Final.pdf": {
-        "program_codes": ["ALL"],
-        "program_full_names": ["Todas las carreras del LSE"],
-        "degree_level": "all",
-        "document_type": "reglamento",
-        "topics": ["trabajo_final", "director", "jurado", "defensa"],
-    },
-    "PROGRAMA DE VINCULACIÓN.pdf": {
-        "program_codes": ["ALL"],
-        "program_full_names": ["Todas las carreras del LSE"],
-        "degree_level": "all",
-        "document_type": "programa",
-        "topics": ["vinculacion", "empresas"],
-    },
-    "MIA-AE1-Programa.pdf": {
-        "program_codes": ["MIA"],
-        "program_full_names": ["Maestría en Inteligencia Artificial"],
-        "degree_level": "maestria",
-        "document_type": "programa",
-        "topics": ["programa_materia", "contenidos", "bibliografia"],
-    },
-}
+# ── Catálogo de programas del LSE ─────────────────────────────
 
-# Variantes de nombres de archivos para matching flexible
-FILENAME_ALIASES: dict[str, str] = {
-    "reglamento": "Reglamento de Cursada y Asistencia de los posgrados del LSE - 2025B3 (1) (1).pdf",
-    "programa de vinculacion": "PROGRAMA DE VINCULACIÓN.pdf",
-    "vinculacion": "PROGRAMA DE VINCULACIÓN.pdf",
+PROGRAM_CATALOG: dict[str, dict] = {
+    "CEIA": {
+        "full_name": "Carrera de Especialización en Inteligencia Artificial",
+        "level": "especializacion",
+    },
+    "CESE": {
+        "full_name": "Carrera de Especialización en Sistemas Embebidos",
+        "level": "especializacion",
+    },
+    "CEIoT": {
+        "full_name": "Carrera de Especialización en Internet de las Cosas",
+        "level": "especializacion",
+    },
+    "MIA": {
+        "full_name": "Maestría en Inteligencia Artificial",
+        "level": "maestria",
+    },
+    "MIAE": {
+        "full_name": "Maestría en Inteligencia Artificial Embebida",
+        "level": "maestria",
+    },
+    "MIoT": {
+        "full_name": "Maestría en Internet de las Cosas",
+        "level": "maestria",
+    },
+    "MCB": {
+        "full_name": "Maestría en Ciencia de Datos y Bioestadística",
+        "level": "maestria",
+    },
 }
 
 
 class MetadataExtractor:
-    """Extrae y enriquece metadatos para documentos y chunks."""
+    """Extractor de metadatos para memorias de FIUBA-Conecta."""
 
-    # Patrones de programas
+    # Patrón típico de memorias: <slug>-<año>.pdf
+    THESIS_FILENAME_PATTERN = re.compile(
+        r"^(?P<slug>[a-zA-Z0-9\-_áéíóúñ]+?)-(?P<year>\d{4})\.pdf$",
+        re.IGNORECASE,
+    )
+
+    # Programas del LSE
     PROGRAM_PATTERNS = {
         "CEIA": re.compile(
             r"\b(?:CEIA|Carrera\s+de\s+Especializaci[oó]n\s+en\s+Inteligencia\s+Artificial)\b",
@@ -204,229 +131,188 @@ class MetadataExtractor:
         ),
     }
 
-    # Patrones de temas
+    # Áreas temáticas (búsqueda en contenido)
     TOPIC_KEYWORDS = {
-        "inscripcion": ["inscripci", "inscribi", "admisi", "postula"],
-        "requisitos": ["requisit", "necesit", "condici", "requiere"],
-        "plazos": ["plazo", "vencimient", "fecha l[ií]mite", "pr[oó]rroga"],
-        "trabajo_final": ["trabajo final", "tesis", "defensa", "director", "jurado"],
-        "materias_optativas": ["optativa", "electiva"],
-        "asistencia": ["asistencia", "inasistencia", "ausenci"],
-        "calificacion": ["calificaci", "nota", "aprobaci", "desaprobaci", "aplazo"],
-        "baja": ["baja", "desistimiento"],
-        "readmision": ["readmisi", "reincorpor"],
-        "plan_de_estudios": ["plan de estudio", "plan de la carrera", "estructura curricular"],
-        "correlatividades": ["correlativa", "prerrequisit"],
-        "gestion_proyectos": ["gesti[oó]n de proyectos", "GdP"],
-        "vinculacion": ["vinculaci", "empresa", "industria"],
+        "iot": ["iot", "internet de las cosas", "internet of things"],
+        "machine_learning": ["machine learning", "aprendizaje automático", "modelo predictivo"],
+        "deep_learning": ["deep learning", "redes neuronales", "neural network", "cnn", "rnn", "transformer"],
+        "nlp": ["nlp", "procesamiento de lenguaje natural", "natural language processing"],
+        "computer_vision": ["computer vision", "visión por computadora", "procesamiento de imágenes"],
+        "embedded_systems": ["sistemas embebidos", "embedded", "microcontrolador", "fpga"],
+        "data_science": ["ciencia de datos", "data science", "análisis de datos"],
+        "robotics": ["robótica", "robotics", "robot"],
+        "agriculture": ["agricultura", "agro", "agropecuari", "cultivo"],
+        "healthcare": ["salud", "medicina", "healthcare", "clínic"],
+        "industry_40": ["industria 4.0", "industry 4.0", "industrial"],
+        "edge_computing": ["edge computing", "edge ai", "computación en el borde"],
+    }
+
+    # Tecnologías comunes
+    TECH_KEYWORDS = {
+        "TensorFlow": r"\btensorflow\b",
+        "PyTorch": r"\bpytorch\b",
+        "scikit-learn": r"\bscikit[\s\-]?learn\b",
+        "Keras": r"\bkeras\b",
+        "ESP32": r"\besp32\b",
+        "Arduino": r"\barduino\b",
+        "Raspberry Pi": r"\braspberry\s*pi\b",
+        "FPGA": r"\bfpga\b",
+        "ROS": r"\bROS\b",
+        "Docker": r"\bdocker\b",
+        "Kubernetes": r"\bkubernetes\b",
+        "AWS": r"\baws\b",
+        "MQTT": r"\bmqtt\b",
+        "LoRaWAN": r"\blorawan?\b",
     }
 
     EMAIL_PATTERN = re.compile(r"[\w.+-]+@[\w.-]+\.[\w]+")
-    RESOLUTION_PATTERN = re.compile(r"RESCS-\d{4}-\d+-E-UBA-REC")
-    # Patrón típico de memorias: nombre-apellido-...-YYYY.pdf
-    THESIS_FILENAME_PATTERN = re.compile(
-        r"^(?P<slug>[a-zA-Z0-9\-_áéíóúñ]+?)-(?P<year>\d{4})\.pdf$",
-        re.IGNORECASE,
-    )
-    # Patrones para extraer del contenido del PDF
-    AUTHOR_PATTERN = re.compile(
-        r"(?:Autor|Alumno|Estudiante|Tesista|Maestrando)[\s:]*([A-ZÁÉÍÓÚÑ][\wáéíóúñ]+(?:\s+[A-ZÁÉÍÓÚÑ][\wáéíóúñ]+){1,4})",
-        re.IGNORECASE,
-    )
-    ADVISOR_PATTERN = re.compile(
-        r"(?:Director|Tutor|Director\s+de\s+tesis|Orientador)[\s:]*([A-ZÁÉÍÓÚÑ][\wáéíóúñ]+(?:\s+[A-ZÁÉÍÓÚÑ][\wáéíóúñ]+){1,4})",
-        re.IGNORECASE,
-    )
-    YEAR_PATTERN = re.compile(r"\b(20[0-2]\d)\b")
 
-    def __init__(self):
-        self.registry = DOCUMENT_REGISTRY
+    # Captura nombres propios (2-5 palabras), parando en saltos de línea
+    AUTHOR_PATTERN = re.compile(
+        r"(?:Autor|Alumno|Estudiante|Tesista|Maestrando)[\s:]*"
+        r"([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?:[ \t]+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+){1,4})",
+        re.IGNORECASE,
+    )
+
+    ADVISOR_PATTERN = re.compile(
+        r"(?:Director(?:\s+de\s+(?:tesis|trabajo))?|Tutor|Orientador|Co-?director)[\s:]*"
+        r"([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?:[ \t]+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+){1,4})",
+        re.IGNORECASE,
+    )
 
     def extract_document_metadata(self, filename: str, text: str) -> DocumentMetadata:
-        """Combina datos del registry con extracción del contenido.
+        """Extrae metadatos completos de un trabajo final."""
+        # Detectar año desde filename
+        match = self.THESIS_FILENAME_PATTERN.match(filename)
+        slug = ""
+        year: Optional[int] = None
 
-        Si el archivo coincide con el patrón de memoria de tesis, lo trata
-        como tesis. Sino, busca en el registry administrativo.
-        """
-        # ¿Es una memoria de tesis?
-        thesis_match = self.THESIS_FILENAME_PATTERN.match(filename)
-        is_thesis = thesis_match is not None and not self._is_in_registry(filename)
+        if match:
+            slug = match.group("slug")
+            year = int(match.group("year"))
+        else:
+            # Fallback: buscar año al final del nombre
+            year_match = re.search(r"(\d{4})\.pdf$", filename)
+            if year_match:
+                year = int(year_match.group(1))
+            slug = filename.rsplit(".", 1)[0]
 
-        if is_thesis:
-            return self._extract_thesis_metadata(filename, text, thesis_match)
-
-        # Documento administrativo
-        registry_data = self._find_in_registry(filename)
-
-        metadata = DocumentMetadata(
-            filename=filename,
-            document_type=registry_data.get("document_type", "desconocido"),
-            program_codes=registry_data.get("program_codes", []),
-            program_full_names=registry_data.get("program_full_names", []),
-            degree_level=registry_data.get("degree_level", ""),
-            topics=registry_data.get("topics", []),
-            version_date=registry_data.get("version", None),
-            is_thesis=False,
-        )
-
-        # Enriquecer con extracción del contenido
-        metadata.contact_emails = self._extract_emails(text)
-        metadata.resolution_number = self._extract_resolution(text)
-
-        # Agregar topics detectados en texto
-        detected_topics = self._extract_topics(text)
-        for topic in detected_topics:
-            if topic not in metadata.topics:
-                metadata.topics.append(topic)
-
-        # Agregar programas mencionados en texto
-        detected_programs = self._extract_program_references(text)
-        for prog in detected_programs:
-            if prog not in metadata.program_codes:
-                metadata.program_codes.append(prog)
-
-        return metadata
-
-    def _is_in_registry(self, filename: str) -> bool:
-        """Determina si el archivo está en el registry administrativo."""
-        if filename in self.registry:
-            return True
-        filename_lower = filename.lower()
-        for reg_name in self.registry:
-            if reg_name.lower() in filename_lower or filename_lower in reg_name.lower():
-                return True
-        return False
-
-    def _extract_thesis_metadata(
-        self, filename: str, text: str, match: re.Match
-    ) -> DocumentMetadata:
-        """Extrae metadatos específicos de una memoria de tesis."""
-        slug = match.group("slug")
-        year = int(match.group("year"))
-
-        # Heurística: las primeras 1-3 palabras del slug suelen ser el autor
+        # Heurística para autor desde slug si no se encuentra en contenido
         slug_parts = re.split(r"[-_]", slug)
-        author_from_filename = " ".join(p.capitalize() for p in slug_parts[:2])
+        author_from_filename = " ".join(p.capitalize() for p in slug_parts[:2]) if slug_parts else ""
 
-        # Buscar autor y director en el contenido
-        head_text = text[:5000]  # Primeras páginas
+        # Buscar autor en las primeras páginas
+        head_text = text[:5000]
         author_match = self.AUTHOR_PATTERN.search(head_text)
         author = author_match.group(1).strip() if author_match else author_from_filename
 
+        # Buscar director
         advisor_match = self.ADVISOR_PATTERN.search(head_text)
         advisor = advisor_match.group(1).strip() if advisor_match else None
 
-        # El "tema" viene del resto del slug
+        # Tema desde el slug (tras los primeros dos tokens)
         topic_slug = " ".join(slug_parts[2:]) if len(slug_parts) > 2 else slug
         thesis_topic = topic_slug.replace("-", " ").replace("_", " ").strip().title()
 
-        # Detectar programas mencionados
+        # Programa(s) detectado(s)
         program_codes = self._extract_program_references(text[:3000])
-        # Detectar topics
-        detected_topics = self._extract_topics(text)
+        program_full_names = [
+            PROGRAM_CATALOG[c]["full_name"]
+            for c in program_codes if c in PROGRAM_CATALOG
+        ]
 
-        # Determinar nivel
-        degree_level = "maestria"  # Por defecto, las memorias del LSE son de maestría
-        text_lower = text[:2000].lower()
-        if "especializaci" in text_lower:
-            degree_level = "especializacion"
+        # Nivel del programa
+        degree_level = ""
+        if program_codes:
+            levels = {PROGRAM_CATALOG[c]["level"] for c in program_codes if c in PROGRAM_CATALOG}
+            if "maestria" in levels:
+                degree_level = "maestria"
+            elif "especializacion" in levels:
+                degree_level = "especializacion"
+
+        # Topics y tecnologías
+        topics = self._extract_topics(text)
+        technologies = self._extract_technologies(text)
+
+        # Emails (contactos)
+        emails = self._extract_emails(text)
 
         return DocumentMetadata(
             filename=filename,
             document_type="memoria_tesis",
             program_codes=program_codes,
-            program_full_names=[],
+            program_full_names=program_full_names,
             degree_level=degree_level,
-            topics=detected_topics + ["tesis", "memoria_final"],
-            contact_emails=self._extract_emails(text),
+            topics=topics,
+            contact_emails=emails,
             author=author,
             year=year,
             thesis_topic=thesis_topic,
             advisor=advisor,
-            is_thesis=True,
+            technologies=technologies,
         )
 
     def extract_chunk_metadata(
         self, chunk_text: str, doc_metadata: DocumentMetadata
     ) -> dict:
-        """Enriquece metadata individual de un chunk."""
+        """Enriquece metadatos individuales de un chunk."""
         chunk_meta = {
             "document_type": doc_metadata.document_type,
             "program_codes": list(doc_metadata.program_codes),
             "degree_level": doc_metadata.degree_level,
+            "is_thesis": True,
         }
 
-        # Si es tesis, agregar campos
-        if doc_metadata.is_thesis:
-            chunk_meta["is_thesis"] = True
-            if doc_metadata.author:
-                chunk_meta["author"] = doc_metadata.author
-            if doc_metadata.year:
-                chunk_meta["year"] = doc_metadata.year
-            if doc_metadata.thesis_topic:
-                chunk_meta["thesis_topic"] = doc_metadata.thesis_topic
-            if doc_metadata.advisor:
-                chunk_meta["advisor"] = doc_metadata.advisor
+        if doc_metadata.author:
+            chunk_meta["author"] = doc_metadata.author
+        if doc_metadata.year:
+            chunk_meta["year"] = doc_metadata.year
+        if doc_metadata.thesis_topic:
+            chunk_meta["thesis_topic"] = doc_metadata.thesis_topic
+        if doc_metadata.advisor:
+            chunk_meta["advisor"] = doc_metadata.advisor
 
         # Topics específicos del chunk
         chunk_topics = self._extract_topics(chunk_text)
-        chunk_meta["topics"] = chunk_topics
+        if chunk_topics:
+            chunk_meta["topics"] = chunk_topics
 
-        # Programas mencionados en el chunk
+        # Tecnologías mencionadas
+        chunk_techs = self._extract_technologies(chunk_text)
+        if chunk_techs:
+            chunk_meta["technologies"] = chunk_techs
+
+        # Programas mencionados
         chunk_programs = self._extract_program_references(chunk_text)
         if chunk_programs:
             chunk_meta["mentioned_programs"] = chunk_programs
 
-        # Emails en el chunk
-        emails = self._extract_emails(chunk_text)
-        if emails:
-            chunk_meta["contact_emails"] = emails
-
         return chunk_meta
 
-    def _find_in_registry(self, filename: str) -> dict:
-        """Busca el archivo en el registry con matching flexible."""
-        # Búsqueda exacta
-        if filename in self.registry:
-            return self.registry[filename]
-
-        # Búsqueda por nombre parcial
-        filename_lower = filename.lower()
-        for reg_name, data in self.registry.items():
-            if reg_name.lower() in filename_lower or filename_lower in reg_name.lower():
-                return data
-
-        # Búsqueda por alias
-        for alias, canonical in FILENAME_ALIASES.items():
-            if alias in filename_lower:
-                return self.registry.get(canonical, {})
-
-        logger.warning(f"Documento no encontrado en registry: {filename}")
-        return {}
+    # ── Extractores internos ─────────────────────────────────
 
     def _extract_emails(self, text: str) -> list[str]:
-        """Extrae direcciones de email."""
         return list(set(self.EMAIL_PATTERN.findall(text)))
 
-    def _extract_resolution(self, text: str) -> Optional[str]:
-        """Extrae número de resolución."""
-        match = self.RESOLUTION_PATTERN.search(text)
-        return match.group(0) if match else None
-
     def _extract_topics(self, text: str) -> list[str]:
-        """Detecta topics por keywords en el texto."""
         text_lower = text.lower()
-        detected = []
+        detected: list[str] = []
         for topic, keywords in self.TOPIC_KEYWORDS.items():
             for kw in keywords:
-                if re.search(kw, text_lower):
+                if kw in text_lower:
                     detected.append(topic)
                     break
         return detected
 
+    def _extract_technologies(self, text: str) -> list[str]:
+        detected: list[str] = []
+        for tech, pattern in self.TECH_KEYWORDS.items():
+            if re.search(pattern, text, re.IGNORECASE):
+                detected.append(tech)
+        return detected
+
     def _extract_program_references(self, text: str) -> list[str]:
-        """Detecta códigos de programas mencionados."""
-        found = []
+        found: list[str] = []
         for code, pattern in self.PROGRAM_PATTERNS.items():
             if pattern.search(text):
                 found.append(code)

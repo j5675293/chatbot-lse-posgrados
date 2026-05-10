@@ -19,27 +19,48 @@ env/
 *.swp
 *.swo
 
-# Environment
+# Environment (NUNCA commitear secrets)
 .env
+.env.local
 
-# Data (PDFs son grandes, se documentan pero no se suben)
+# Datos del proyecto (no se suben al repo)
 data/raw/*.pdf
 data/processed/
 data/indexes/
 data/graphs/
+data/evaluation/feedback.json
+data/evaluation/evaluation_report.json
 data/evaluation/evaluation_results.json
+data/exec.html
+data/download_progress.json
+data/download.log
+data/pipeline.log
 
-# Models cache
-models/
-.cache/
-
-# OS
-.DS_Store
-Thumbs.db
+# Outputs del script.py al root
+pdfs_memoria/
+descarga_progress.json
+descarga_pdfs.log
+exec.html
+pipeline.log
+evaluation.log
 
 # Logs
 *.log
 logs/
 
-# Notebooks checkpoints
+# Models cache
+models/
+.cache/
+.huggingface/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Notebooks
 .ipynb_checkpoints/

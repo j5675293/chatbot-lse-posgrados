@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Si usás este software, por favor citá como sigue:"
+title: "FIUBA-Conecta · Asistente Inteligente de Trabajos Finales"
+abstract: >-
+  Sistema RAG híbrido (vectorial + grafo) para la exploración conversacional
+  del catálogo de trabajos finales del Laboratorio de Sistemas Embebidos
+  (LSE) de la Facultad de Ingeniería de la Universidad de Buenos Aires.
+authors:
+  - family-names: "Ruiz Otondo"
+    given-names: "Juan"
+    affiliation: "Laboratorio de Sistemas Embebidos · FIUBA · UBA"
+type: software
+keywords:
+  - "RAG"
+  - "GraphRAG"
+  - "FIUBA"
+  - "Procesamiento de Lenguaje Natural"
+  - "Recuperación Aumentada con Generación"
+  - "Inteligencia Artificial"
+  - "Trabajo Final de Especialización"
+license: MIT
+date-released: 2026-05-09
+version: "1.0.0"

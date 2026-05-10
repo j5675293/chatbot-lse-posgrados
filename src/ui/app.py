@@ -343,26 +343,36 @@ with st.sidebar:
 
     st.divider()
 
-    st.markdown("### 📋 Preguntas ejemplo")
-    st.caption("**Sobre tesis y memorias:**")
-    thesis_examples = [
-        "¿Qué tesis se hicieron sobre Internet de las Cosas?",
-        "Mostrame las memorias del 2023",
-        "¿Hay tesis sobre Machine Learning?",
-        "¿Qué metodologías usan las tesis del LSE?",
+    st.markdown("### 📋 Consultas ejemplo")
+    st.caption("**Buscar trabajos finales:**")
+    search_examples = [
+        "¿Qué trabajos finales hay sobre Internet de las Cosas?",
+        "Mostrame los trabajos finales del 2024",
+        "¿Hay tesis sobre Machine Learning aplicado a salud?",
+        "¿Qué memorias hay de la CEIA?",
     ]
-    for q in thesis_examples:
-        if st.button(q, key=f"th_{q[:30]}", use_container_width=True):
+    for i, q in enumerate(search_examples):
+        if st.button(q, key=f"search_{i}", use_container_width=True):
             st.session_state.example_question = q
 
-    st.caption("**Sobre administración:**")
-    admin_examples = [
-        "¿Cuál es la asistencia mínima?",
-        "¿Qué título otorga la CEIA?",
-        "¿Cuál es la diferencia entre MIAE y MIA?",
+    st.caption("**Contenido de los trabajos:**")
+    content_examples = [
+        "¿Qué metodologías usan los trabajos sobre IoT?",
+        "Resumime las conclusiones de tesis sobre redes neuronales",
+        "¿Qué tecnologías son más usadas en los trabajos?",
     ]
-    for q in admin_examples:
-        if st.button(q, key=f"ad_{q[:30]}", use_container_width=True):
+    for i, q in enumerate(content_examples):
+        if st.button(q, key=f"content_{i}", use_container_width=True):
+            st.session_state.example_question = q
+
+    st.caption("**Por autor / director / comparativas:**")
+    author_examples = [
+        "¿Qué trabajos hay del director Ariel Lutenberg?",
+        "Compará tesis sobre IoT entre 2022 y 2024",
+        "¿Cuántos trabajos finales hay en total?",
+    ]
+    for i, q in enumerate(author_examples):
+        if st.button(q, key=f"author_{i}", use_container_width=True):
             st.session_state.example_question = q
 
     st.divider()
@@ -390,17 +400,18 @@ with st.sidebar:
 st.markdown(
     """
 <div class="institutional-header">
-    <h1>🎓 Asistente Inteligente LSE-FIUBA</h1>
-    <p>Memorias de Tesis y Consultas de Posgrados · Laboratorio de Sistemas Embebidos · Facultad de Ingeniería · Universidad de Buenos Aires</p>
+    <h1>🎓 FIUBA-Conecta · Asistente de Trabajos Finales</h1>
+    <p>Explorá, consultá y obtené información sobre los trabajos finales publicados por estudiantes del Laboratorio de Sistemas Embebidos · FIUBA · UBA</p>
 </div>
 """,
     unsafe_allow_html=True,
 )
 
 st.caption(
-    "💡 Hacé consultas sobre las memorias de tesis publicadas en "
-    "[FIUBA-Conecta](https://fiuba-conecta.vercel.app/) o sobre los reglamentos "
-    "y procesos administrativos de los posgrados del LSE."
+    "💡 Consultá la base de trabajos finales de "
+    "[FIUBA-Conecta](https://fiuba-conecta.vercel.app/) por tema, año, autor, "
+    "metodología o tecnología. También respondo dudas sobre los reglamentos y "
+    "procesos administrativos de los posgrados."
 )
 
 # ── Mostrar historial de mensajes ─────────────────────────────

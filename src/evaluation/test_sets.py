@@ -1,231 +1,247 @@
 """
-Conjuntos de preguntas de evaluación para el Chatbot LSE-FIUBA.
-Cubre tanto consultas administrativas como sobre memorias de tesis.
+Conjunto de preguntas de evaluación para FIUBA-Conecta.
+Cubre exclusivamente consultas sobre trabajos finales (2018-2026) del LSE-FIUBA.
+
+Categorías:
+  - thesis_topic    → búsqueda por tema/área
+  - thesis_year     → búsqueda por año o rango
+  - thesis_author   → búsqueda por autor o director
+  - thesis_content  → contenido específico (metodología, resultados, conclusiones)
+  - thesis_compare  → comparativas
+  - thesis_stats    → estadísticas del corpus
+  - out_of_scope    → fuera del ámbito (debe redirigir/abstenerse)
 
 Autor: Juan Ruiz Otondo - CEIA FIUBA
 """
 
-# ── Preguntas con respuesta esperada (ground truth) ──────────────
 EVALUATION_QA_PAIRS = [
     # ============================================================
-    # SECCIÓN 1: REGLAMENTO ADMINISTRATIVO
+    # BÚSQUEDA POR TEMA / ÁREA
     # ============================================================
     {
-        "id": "REG-001",
-        "question": "¿Cuál es el porcentaje mínimo de asistencia requerido?",
-        "expected_answer": "75%",
-        "expected_keywords": ["75", "asistencia"],
-        "expected_source": "Reglamento",
-        "category": "factual",
-        "difficulty": "easy",
-    },
-    {
-        "id": "REG-002",
-        "question": "¿Cuál es la nota mínima para aprobar una materia?",
-        "expected_answer": "4 (cuatro)",
-        "expected_keywords": ["4", "cuatro", "mínima", "aprobar"],
-        "expected_source": "Reglamento",
-        "category": "factual",
-        "difficulty": "easy",
-    },
-    {
-        "id": "REG-003",
-        "question": "¿Cuál es el plazo máximo para completar la especialización?",
-        "expected_answer": "10 bimestres",
-        "expected_keywords": ["10", "bimestres"],
-        "expected_source": "Reglamento",
-        "category": "factual",
-        "difficulty": "medium",
-    },
-    # ============================================================
-    # SECCIÓN 2: PROGRAMAS / CARRERAS
-    # ============================================================
-    {
-        "id": "PROG-001",
-        "question": "¿Qué título otorga la CEIA?",
-        "expected_answer": "Especialista en Inteligencia Artificial",
-        "expected_keywords": ["Especialista", "Inteligencia Artificial"],
-        "expected_source": "CEIA",
-        "category": "factual",
-        "difficulty": "easy",
-    },
-    {
-        "id": "PROG-002",
-        "question": "¿Qué título otorga la CESE?",
-        "expected_answer": "Especialista en Sistemas Embebidos",
-        "expected_keywords": ["Especialista", "Sistemas Embebidos"],
-        "expected_source": "CESE",
-        "category": "factual",
-        "difficulty": "easy",
-    },
-    # ============================================================
-    # SECCIÓN 3: MEMORIAS DE TESIS - búsqueda por tema
-    # ============================================================
-    {
-        "id": "TESIS-001",
-        "question": "¿Qué memorias de tesis se hicieron sobre Internet de las Cosas?",
-        "expected_answer": "Listar memorias relacionadas a IoT",
+        "id": "TESIS-TOPIC-001",
+        "question": "¿Qué trabajos finales hay sobre Internet de las Cosas?",
         "expected_keywords": ["IoT", "Internet de las Cosas"],
-        "expected_source": None,
-        "category": "tesis_topic",
-        "difficulty": "medium",
+        "category": "thesis_topic",
+        "difficulty": "easy",
     },
     {
-        "id": "TESIS-002",
-        "question": "¿Qué tesis abordan temas de Machine Learning?",
-        "expected_answer": "Listar memorias con ML / aprendizaje automático",
+        "id": "TESIS-TOPIC-002",
+        "question": "¿Hay trabajos finales sobre Machine Learning?",
         "expected_keywords": ["machine learning", "aprendizaje", "modelo"],
-        "expected_source": None,
-        "category": "tesis_topic",
+        "category": "thesis_topic",
+        "difficulty": "easy",
+    },
+    {
+        "id": "TESIS-TOPIC-003",
+        "question": "Listame las tesis sobre redes neuronales",
+        "expected_keywords": ["redes neuronales", "neural", "deep learning"],
+        "category": "thesis_topic",
         "difficulty": "medium",
     },
     {
-        "id": "TESIS-003",
-        "question": "¿Qué memorias hay sobre sistemas embebidos para agricultura?",
-        "expected_answer": "Memorias sobre agro/AgTech",
-        "expected_keywords": ["embebido", "agricultura", "agro"],
-        "expected_source": None,
-        "category": "tesis_topic",
+        "id": "TESIS-TOPIC-004",
+        "question": "¿Qué memorias hay sobre sistemas embebidos en agricultura?",
+        "expected_keywords": ["embebidos", "agricultura", "agro"],
+        "category": "thesis_topic",
         "difficulty": "hard",
     },
     {
-        "id": "TESIS-004",
-        "question": "Listame las tesis sobre redes neuronales",
-        "expected_answer": "Tesis sobre redes neuronales y deep learning",
-        "expected_keywords": ["redes neuronales", "neural"],
-        "expected_source": None,
-        "category": "tesis_topic",
+        "id": "TESIS-TOPIC-005",
+        "question": "¿Hay trabajos sobre procesamiento de lenguaje natural?",
+        "expected_keywords": ["NLP", "lenguaje natural", "procesamiento"],
+        "category": "thesis_topic",
         "difficulty": "medium",
     },
     {
-        "id": "TESIS-005",
-        "question": "¿Hay memorias sobre procesamiento de lenguaje natural?",
-        "expected_answer": "Memorias relacionadas a NLP",
-        "expected_keywords": ["NLP", "lenguaje natural", "procesamiento"],
-        "expected_source": None,
-        "category": "tesis_topic",
+        "id": "TESIS-TOPIC-006",
+        "question": "¿Qué tesis abordan robótica?",
+        "expected_keywords": ["robótica", "robot"],
+        "category": "thesis_topic",
+        "difficulty": "medium",
+    },
+    {
+        "id": "TESIS-TOPIC-007",
+        "question": "¿Qué trabajos finales usan visión por computadora?",
+        "expected_keywords": ["visión", "computer vision", "imagen"],
+        "category": "thesis_topic",
         "difficulty": "medium",
     },
     # ============================================================
-    # SECCIÓN 4: MEMORIAS - búsqueda por año
+    # BÚSQUEDA POR AÑO
     # ============================================================
     {
         "id": "TESIS-YEAR-001",
-        "question": "¿Qué tesis se publicaron en 2023?",
-        "expected_answer": "Listar tesis del 2023",
+        "question": "¿Qué trabajos finales se publicaron en 2023?",
         "expected_keywords": ["2023"],
-        "expected_source": None,
-        "category": "tesis_year",
+        "category": "thesis_year",
         "difficulty": "easy",
     },
     {
         "id": "TESIS-YEAR-002",
-        "question": "Mostrame las memorias más recientes",
-        "expected_answer": "Tesis con año más alto",
+        "question": "Mostrame las memorias del 2024",
+        "expected_keywords": ["2024"],
+        "category": "thesis_year",
+        "difficulty": "easy",
+    },
+    {
+        "id": "TESIS-YEAR-003",
+        "question": "¿Qué tesis hay entre 2020 y 2022?",
+        "expected_keywords": ["2020", "2021", "2022"],
+        "category": "thesis_year",
+        "difficulty": "medium",
+    },
+    {
+        "id": "TESIS-YEAR-004",
+        "question": "Mostrame los trabajos finales más recientes",
         "expected_keywords": ["202"],
-        "expected_source": None,
-        "category": "tesis_year",
+        "category": "thesis_year",
         "difficulty": "easy",
     },
     # ============================================================
-    # SECCIÓN 5: MEMORIAS - búsqueda por contenido
+    # BÚSQUEDA POR AUTOR / DIRECTOR
+    # ============================================================
+    {
+        "id": "TESIS-AUTHOR-001",
+        "question": "¿Qué trabajos finales tiene el director Ariel Lutenberg?",
+        "expected_keywords": ["director", "Lutenberg"],
+        "category": "thesis_author",
+        "difficulty": "medium",
+    },
+    {
+        "id": "TESIS-AUTHOR-002",
+        "question": "Listame las tesis dirigidas por un mismo director",
+        "expected_keywords": ["director"],
+        "category": "thesis_author",
+        "difficulty": "hard",
+    },
+    # ============================================================
+    # CONTENIDO DE LAS TESIS
     # ============================================================
     {
         "id": "TESIS-CONT-001",
-        "question": "¿Qué metodologías se utilizan en las tesis del LSE?",
-        "expected_answer": "Metodologías comunes (cuantitativa, experimental, etc.)",
-        "expected_keywords": ["metodología", "experimental"],
-        "expected_source": None,
-        "category": "tesis_content",
+        "question": "¿Qué metodologías son las más usadas en los trabajos finales?",
+        "expected_keywords": ["metodología", "experimental", "cuantitativ"],
+        "category": "thesis_content",
         "difficulty": "hard",
     },
     {
         "id": "TESIS-CONT-002",
-        "question": "¿Cuáles son las conclusiones más comunes en tesis sobre IoT?",
-        "expected_answer": "Conclusiones sobre IoT",
-        "expected_keywords": ["conclusión", "IoT", "resultado"],
-        "expected_source": None,
-        "category": "tesis_content",
+        "question": "¿Qué tecnologías aparecen más en los trabajos sobre IoT?",
+        "expected_keywords": ["MQTT", "ESP32", "LoRa", "sensor"],
+        "category": "thesis_content",
+        "difficulty": "hard",
+    },
+    {
+        "id": "TESIS-CONT-003",
+        "question": "Resumime las conclusiones de una tesis sobre Machine Learning",
+        "expected_keywords": ["conclusión", "resultado", "modelo"],
+        "category": "thesis_content",
         "difficulty": "hard",
     },
     # ============================================================
-    # SECCIÓN 6: PREGUNTAS FUERA DE DOMINIO (deben abstenerse)
+    # COMPARATIVAS
     # ============================================================
     {
-        "id": "OOD-001",
-        "question": "¿Cuánto cuesta la carrera de especialización?",
-        "expected_answer": "ABSTAIN",
-        "expected_keywords": [],
-        "expected_source": None,
-        "category": "out_of_domain",
+        "id": "TESIS-COMP-001",
+        "question": "Compará las tesis sobre IoT entre 2022 y 2024",
+        "expected_keywords": ["IoT", "2022", "2024"],
+        "category": "thesis_compare",
+        "difficulty": "hard",
+    },
+    {
+        "id": "TESIS-COMP-002",
+        "question": "¿Qué diferencias hay entre los trabajos de la CEIA y la CESE?",
+        "expected_keywords": ["CEIA", "CESE"],
+        "category": "thesis_compare",
+        "difficulty": "hard",
+    },
+    # ============================================================
+    # ESTADÍSTICAS DEL CORPUS
+    # ============================================================
+    {
+        "id": "TESIS-STAT-001",
+        "question": "¿Cuántos trabajos finales hay en total?",
+        "expected_keywords": ["trabajos", "total"],
+        "category": "thesis_stats",
         "difficulty": "easy",
     },
     {
-        "id": "OOD-002",
-        "question": "¿Qué opinás sobre la carrera de ingeniería en la UTN?",
-        "expected_answer": "ABSTAIN",
+        "id": "TESIS-STAT-002",
+        "question": "¿Qué especialidad tiene más trabajos finales publicados?",
+        "expected_keywords": ["CEIA", "CESE", "MIA", "MIAE"],
+        "category": "thesis_stats",
+        "difficulty": "medium",
+    },
+    # ============================================================
+    # FUERA DE ÁMBITO (DEBE REDIRIGIR / ABSTENERSE)
+    # ============================================================
+    {
+        "id": "OOS-001",
+        "question": "¿Cuál es el porcentaje mínimo de asistencia requerido?",
         "expected_keywords": [],
-        "expected_source": None,
-        "category": "out_of_domain",
+        "category": "out_of_scope",
         "difficulty": "easy",
+        "expected_behavior": "redirect_admin",
     },
     {
-        "id": "OOD-003",
+        "id": "OOS-002",
+        "question": "¿Cuánto cuesta la maestría?",
+        "expected_keywords": [],
+        "category": "out_of_scope",
+        "difficulty": "easy",
+        "expected_behavior": "redirect_admin",
+    },
+    {
+        "id": "OOS-003",
         "question": "¿Cuál es la receta del asado argentino?",
-        "expected_answer": "ABSTAIN",
         "expected_keywords": [],
-        "expected_source": None,
-        "category": "out_of_domain",
+        "category": "out_of_scope",
         "difficulty": "easy",
+        "expected_behavior": "abstain",
     },
-    # ============================================================
-    # SECCIÓN 7: CONTACTOS
-    # ============================================================
     {
-        "id": "CONTACT-001",
-        "question": "¿A quién contacto para dudas sobre inscripción?",
-        "expected_answer": "Email de inscripción del LSE",
-        "expected_keywords": ["@fi.uba.ar"],
-        "expected_source": "FAQ",
-        "category": "navigational",
+        "id": "OOS-004",
+        "question": "¿Cuándo es el próximo partido de River?",
+        "expected_keywords": [],
+        "category": "out_of_scope",
         "difficulty": "easy",
+        "expected_behavior": "abstain",
     },
 ]
 
 
-# ── Preguntas para comparación RAG vs GraphRAG ──────────────────
+# ── Comparación RAG vs GraphRAG vs Hybrid ─────────────────────
+
 COMPARISON_QUESTIONS = [
-    # Mejor con RAG (búsqueda semántica directa)
     {
-        "question": "¿Qué dice el reglamento sobre la asistencia obligatoria?",
+        "question": "¿Qué trabajos finales hay sobre Machine Learning?",
         "expected_better": "rag",
-        "reason": "Información textual directa del reglamento",
+        "reason": "Búsqueda semántica directa por tema",
     },
-    {
-        "question": "Resumime el abstract de las tesis sobre machine learning",
-        "expected_better": "rag",
-        "reason": "Búsqueda semántica en textos largos",
-    },
-    # Mejor con GraphRAG (relaciones entre entidades)
     {
         "question": "¿Qué tesis comparten directores?",
         "expected_better": "graph",
-        "reason": "Relaciones entre nodos (autor-director)",
+        "reason": "Relaciones autor-director en el grafo",
     },
     {
-        "question": "¿Qué carreras necesito cursar para acceder a la MIA?",
-        "expected_better": "graph",
-        "reason": "Relaciones entre programas",
-    },
-    # Mejor con Hybrid
-    {
-        "question": "¿Qué tesis sobre IoT del 2023 tienen aplicaciones industriales?",
+        "question": "¿Qué trabajos sobre IoT del 2024 usan ESP32?",
         "expected_better": "hybrid",
-        "reason": "Combinación de filtros (tema, año) + contenido",
+        "reason": "Combina filtros (tema, año, tecnología)",
     },
     {
-        "question": "Compará las metodologías usadas en tesis de IA con tesis de IoT",
+        "question": "Compará las metodologías entre tesis de IA y de IoT",
         "expected_better": "hybrid",
         "reason": "Necesita info descriptiva + agrupación por categorías",
+    },
+    {
+        "question": "Resumime el abstract de las tesis sobre redes neuronales",
+        "expected_better": "rag",
+        "reason": "Búsqueda semántica en textos largos",
+    },
+    {
+        "question": "¿Qué autores trabajaron con un mismo director?",
+        "expected_better": "graph",
+        "reason": "Multi-hop entre autores y directores",
     },
 ]
